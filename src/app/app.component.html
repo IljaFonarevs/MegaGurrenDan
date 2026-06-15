@@ -1,0 +1,398 @@
+<!-- ============================================================ -->
+<!--  GURRENDAN — landing page                                    -->
+<!-- ============================================================ -->
+
+<!-- ===================== TOP NAV ============================== -->
+<header class="nav" [class.solid]="scrolledIntoSite">
+  <a class="brand" (click)="scrollToTop()" tabindex="0" aria-label="GURRENDAN home">
+    <img src="photo/Gurrendan.png" alt="GURRENDAN" class="brand-mark" />
+    <span class="brand-name">GURRENDAN</span>
+  </a>
+  <nav class="nav-links">
+    <a href="#spheres">Spheres</a>
+    <a href="#works">Works</a>
+    <a href="#gate">The Drill</a>
+  </nav>
+  <a href="#spheres" class="nav-cta">Pierce the limit ↘</a>
+</header>
+
+<!-- ===================== HERO (scroll-scrubbed drill) ========= -->
+<section #heroSection class="hero">
+  <div class="hero-sticky">
+    <video
+      #heroVideo
+      class="hero-video"
+      src="video/Spinning_Drill.mp4"
+      autoplay
+      muted
+      playsinline
+      preload="auto"
+    ></video>
+    <div class="hero-grade"></div>
+    <div class="hero-scanlines"></div>
+
+    <!-- Two red lines forge a drill, then dissipate into sparks -->
+    <div
+      class="flux"
+      [class.dissipated]="sparksOnly"
+      [style.--leftLen]="flux.leftLen"
+      [style.--rightLen]="flux.rightLen"
+      [style.--merge]="flux.merge"
+      [style.--drill]="flux.drill"
+      [style.--spin]="flux.spin + 'deg'"
+      [style.--fade]="flux.fade"
+      aria-hidden="true"
+    >
+      <span class="flux-line left"></span>
+      <span class="flux-line right"></span>
+      <span class="flux-origin"></span>
+      <div class="flux-drill">
+        <div class="flux-bit"></div>
+        <span class="flux-tip"></span>
+      </div>
+      <span class="ember-core"></span>
+      <div class="sparks">
+        @for (s of sparks; track $index) {
+          <span
+            class="spark"
+            [style.transform]="'translate(' + s.x + 'px,' + s.y + 'px)'"
+            [style.--d]="s.dur + 's'"
+            [style.--delay]="s.delay + 's'"
+            [style.width.px]="s.size"
+            [style.height.px]="s.size"
+          ></span>
+        }
+      </div>
+    </div>
+
+    <div class="hero-stage">
+      @for (m of heroMessages; track m.title; let i = $index) {
+        <div
+          class="hero-msg"
+          [class.side-right]="m.side === 'right'"
+          [class.side-center]="m.side === 'center'"
+          [class.accent-bone]="m.accent === 'bone'"
+          [style.opacity]="msgStates[i].opacity"
+          [style.transform]="'translateY(' + msgStates[i].y + 'px) scale(' + msgStates[i].scale + ')'"
+          [style.filter]="'blur(' + msgStates[i].blur + 'px)'"
+        >
+          @if (m.kicker) { <span class="hero-kicker">{{ m.kicker }}</span> }
+          <h1 class="hero-title">
+            @for (line of m.title.split('\n'); track line) {
+              <span class="line" [attr.data-text]="line">{{ line }}</span>
+            }
+          </h1>
+          <p class="hero-sub">{{ m.sub }}</p>
+        </div>
+      }
+    </div>
+
+    <!-- scroll progress rail -->
+    <div class="hero-rail" aria-hidden="true">
+      <div class="hero-rail-fill" [style.height.%]="heroProgress * 100"></div>
+    </div>
+    <div class="scroll-hint" [style.opacity]="1 - heroProgress * 6">
+      <span>SCROLL TO DRILL</span>
+      <span class="chev">⌄</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SPHERES (Kamina bg) ================== -->
+<section id="spheres" class="spheres">
+  <video
+    class="bg-video"
+    src="video/Kamina_standing.mp4"
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="auto"
+  ></video>
+  <div class="bg-grade"></div>
+
+  <div class="wrap">
+    <p class="eyebrow reveal">// WHO THE HELL DO YOU THINK WE ARE</p>
+    <h2 class="section-title reveal">
+      TWO DRILLS.<br /><span class="hl">ONE WILL.</span>
+    </h2>
+    <p class="lead reveal">
+      GURRENDAN turns ambition into momentum. Two spheres, forged together —
+      engineering that refuses to break, and marketing that refuses to be ignored.
+    </p>
+
+    <div class="sphere-grid">
+      <article class="sphere-card reveal">
+        <div class="sphere-tag">SPHERE 01</div>
+        <h3>IT &amp; ENGINEERING</h3>
+        <p class="sphere-desc">
+          We build the machines. Software that holds under pressure and scales past
+          the limit everyone else accepted.
+        </p>
+        <ul class="cap-list">
+          <li>Web &amp; Mobile Product Development</li>
+          <li>Custom Platforms &amp; SaaS</li>
+          <li>Cloud, DevOps &amp; Automation</li>
+          <li>AI &amp; Data Engineering</li>
+        </ul>
+      </article>
+
+      <article class="sphere-card reveal alt">
+        <div class="sphere-tag">SPHERE 02</div>
+        <h3>MARKETING &amp; GROWTH</h3>
+        <p class="sphere-desc">
+          We light the fire. Brands and campaigns engineered to seize attention and
+          convert it into unstoppable growth.
+        </p>
+        <ul class="cap-list">
+          <li>Brand &amp; Identity Systems</li>
+          <li>Performance &amp; Paid Media</li>
+          <li>Motion, Content &amp; Storytelling</li>
+          <li>Strategy &amp; Growth Consulting</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats reveal">
+      <div class="stat">
+        <span class="stat-num">230<span class="plus">+</span></span>
+        <span class="stat-label">Projects Shipped</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">120<span class="plus">+</span></span>
+        <span class="stat-label">Clients Empowered</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">8<span class="plus">+</span></span>
+        <span class="stat-label">Years Breaking Limits</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">100<span class="plus">%</span></span>
+        <span class="stat-label">Pure Will</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LATEST WORKS ========================= -->
+<section id="works" class="works">
+  <div class="wrap">
+    <p class="eyebrow reveal">// PROOF OVER PROMISES</p>
+    <h2 class="section-title reveal">LATEST <span class="hl">CONQUESTS</span></h2>
+
+    <div class="works-grid">
+      @for (w of [
+        { tag: 'PLATFORM / IT', name: 'Helix Core', note: 'A logistics platform rebuilt to handle 9× load without flinching.' },
+        { tag: 'BRAND / MKT', name: 'Vermillion', note: 'A challenger brand launch that out-shouted incumbents 4× its size.' },
+        { tag: 'AI / IT', name: 'Oracle Engine', note: 'Decision automation that cut a client’s manual ops by 70%.' },
+        { tag: 'GROWTH / MKT', name: 'Ignition', note: 'Performance funnel that tripled qualified pipeline in one quarter.' }
+      ]; track w.name) {
+        <article class="work-card reveal">
+          <div class="work-glow"></div>
+          <span class="work-tag">{{ w.tag }}</span>
+          <h3 class="work-name">{{ w.name }}</h3>
+          <p class="work-note">{{ w.note }}</p>
+          <span class="work-arrow">↗</span>
+        </article>
+      }
+    </div>
+
+    <p class="works-cta reveal">
+      The wall at the bottom is the only thing between you and us.
+      <strong>Break it.</strong>
+    </p>
+  </div>
+</section>
+
+<!-- ===================== DRILL GATE ========================== -->
+<section
+  id="gate"
+  class="gate"
+  [class.shake]="drillShake"
+  [class.preparing]="preparing"
+  [class.broken]="drilled"
+  [style.--c]="drillCharge"
+>
+  <!-- what lies beneath, revealed through the hole -->
+  <div
+    class="gate-beneath"
+    [style.clipPath]="'circle(' + (drilled ? 150 : drillPower * 0.95) + '% at 50% 72%)'"
+  >
+    <video
+      class="bg-video glow-peek"
+      src="video/Glowing_Logo.mp4"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+    ></video>
+    @if (!drilled) { <div class="peek-label">KEEP GOING ↓</div> }
+  </div>
+
+  <!-- RUBBLE left behind once the wall is gone -->
+  @if (drilled) {
+    <div class="gate-rubble">
+      <div class="wall-remnant"></div>
+      <div class="hole-rim"></div>
+      @for (c of rubble; track $index) {
+        <span
+          class="chunk"
+          [style.left.%]="c.x"
+          [style.top.%]="c.y"
+          [style.--r]="c.r + 'deg'"
+          [style.width.px]="c.s"
+          [style.height.px]="c.s * 0.72"
+          [style.animationDelay]="c.d + 's'"
+        ></span>
+      }
+      <div class="dust"></div>
+    </div>
+  }
+
+  <!-- the crust / wall -->
+  <div class="gate-crust" [style.opacity]="drilled ? 0 : 1">
+    <div class="crust-cracks"></div>
+
+    <div class="wrap gate-copy">
+      <p class="eyebrow">// THE FINAL WALL</p>
+      <h2 class="section-title">
+        DON’T STOP.<br /><span class="hl">DRILL THROUGH.</span>
+      </h2>
+      <p class="lead">
+        The rest of GURRENDAN is on the other side of this wall. No button opens it.
+        Only force of will. Hold the drill — keep holding — and break reality open.
+      </p>
+
+      <!-- THE DRILL -->
+      <div
+        class="drill-core"
+        [class.is-charging]="charging || preparing"
+        role="button"
+        tabindex="0"
+        aria-label="Hold to drill through the wall"
+        (mousedown)="startCharge($event)"
+        (touchstart)="startCharge($event)"
+        (mouseup)="stopCharge()"
+        (mouseleave)="stopCharge()"
+        (touchend)="stopCharge()"
+        (keydown.enter)="drillBurst($event)"
+        (keydown.space)="drillBurst($event)"
+      >
+        <span class="drill-aura"></span>
+        <span class="drill-ring"></span>
+        <div class="drill-bit" [style.animationDuration]="drillSpin + 's'">
+          <span class="bit-core"></span>
+          <span class="bit-tip"></span>
+          <span class="bit-flute"></span>
+          <span class="bit-flute f2"></span>
+          <span class="bit-flute f3"></span>
+        </div>
+        <div class="drill-sparks">
+          @for (k of [0,1,2,3,4,5,6,7,8,9,10,11]; track k) {
+            <span class="dspark" [style.--i]="k"></span>
+          }
+        </div>
+        <span class="drill-label">{{ preparing ? 'MAXIMUM SPIRAL!' : charging ? 'BREAK IT!' : 'HOLD TO DRILL' }}</span>
+      </div>
+
+      <div class="power" [class.crit]="drillPower >= 70" [class.max]="preparing">
+        <div class="power-track">
+          <div class="power-fill" [style.width.%]="drillPower"></div>
+        </div>
+        <span class="power-pct">{{ preparing ? 'MAX' : (drillPower | number: '1.0-0') + '%' }}</span>
+      </div>
+    </div>
+
+    <!-- dramatic windup just before breakthrough -->
+    <div class="windup">
+      <span class="windup-ring"></span>
+      <span class="windup-ring r2"></span>
+    </div>
+  </div>
+
+  <!-- blinding burst as the wall shatters -->
+  @if (flash) { <div class="break-flash"></div> }
+</section>
+
+<!-- ===================== BREAKTHROUGH / CONTACT =============== -->
+@if (drilled) {
+  <section id="breakthrough" class="final">
+    <video
+      class="bg-video"
+      src="video/Glowing_Logo.mp4"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+    ></video>
+    <div class="bg-grade soft"></div>
+
+    <div class="wrap final-wrap">
+      <img src="photo/Gurrendan.png" alt="GURRENDAN" class="final-logo" />
+      <p class="eyebrow center">// YOU BROKE THROUGH</p>
+      <h2 class="section-title center big">
+        NOW LET’S<br /><span class="hl">BREAK YOURS.</span>
+      </h2>
+      <p class="lead center">
+        You believed there was a way through — and there was. That is exactly how we
+        build IT and run marketing. Tell us the ceiling you want gone.
+      </p>
+
+      <div class="contact-card">
+        @if (!contactSent) {
+          <form #f="ngForm" (ngSubmit)="submitContact(f)" class="contact-form" novalidate>
+            <div class="field">
+              <label for="c-name">Name</label>
+              <input id="c-name" name="name" type="text" required
+                     [(ngModel)]="contact.name" placeholder="Simon / Kamina / you" />
+            </div>
+            <div class="field">
+              <label for="c-email">Email</label>
+              <input id="c-email" name="email" type="email" required email
+                     [(ngModel)]="contact.email" placeholder="you@empire.com" />
+            </div>
+            <div class="field">
+              <label for="c-sphere">What do you need broken?</label>
+              <select id="c-sphere" name="sphere" [(ngModel)]="contact.sphere">
+                <option value="IT">IT &amp; Engineering</option>
+                <option value="Marketing">Marketing &amp; Growth</option>
+                <option value="Both">Both spheres</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="c-msg">Your impossible ask</label>
+              <textarea id="c-msg" name="message" rows="4" required
+                        [(ngModel)]="contact.message"
+                        placeholder="Tell us the limit. We’ll tell you it’s already broken."></textarea>
+            </div>
+            <button type="submit" class="submit-btn" [disabled]="f.invalid">
+              IGNITE THE DRILL →
+            </button>
+          </form>
+        } @else {
+          <div class="sent">
+            <div class="sent-mark">✺</div>
+            <h3>YOUR WILL IS RECEIVED.</h3>
+            <p>
+              Consider the wall already cracking, {{ contact.name || 'partner' }}.
+              We’ll be in touch to break the rest.
+            </p>
+            <button class="ghost-btn" (click)="resetContact()">Send another</button>
+          </div>
+        }
+      </div>
+
+      <footer class="foot">
+        <img src="photo/Gurrendan.png" alt="" class="foot-mark" />
+        <div class="foot-mid">
+          <strong>GURRENDAN</strong>
+          <span>IT × Marketing — Break the heavens.</span>
+        </div>
+        <button class="to-top" (click)="scrollToTop()">↑ Back to the surface</button>
+      </footer>
+    </div>
+  </section>
+}
