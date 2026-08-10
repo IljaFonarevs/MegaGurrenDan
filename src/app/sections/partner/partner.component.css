@@ -1,0 +1,180 @@
+/* ============================================================
+   MARKETING PARTNER — MAX UNLIMITED
+
+   Scoped palette: none of these tokens leak, so the crimson theme
+   is untouched either side of this band. Typography deliberately
+   avoids --font-display (Anton / Alumni Sans) — the poster face is
+   GurrenDan's voice, and this section is not GurrenDan speaking.
+   Oswald covers latin, latin-ext and cyrillic, so it holds up in all
+   three languages.
+   ============================================================ */
+.partner {
+  --ink: #0e1112;
+  --ink-soft: #363d3f;
+  --ink-mute: #6b7476;
+  --paper: #f1f0ec;
+  --teal: #0f9e90;
+  --rule: #d5d3cc;
+
+  position: relative;
+  z-index: 2;
+  padding: clamp(4.5rem, 9vh, 7.5rem) 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  /* hard edges against the black either side — no gradient blend */
+  border-top: 3px solid var(--ink);
+  border-bottom: 3px solid var(--ink);
+}
+
+/* ---- head -------------------------------------------------- */
+.p-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.p-eyebrow {
+  margin: 0 0 0.9rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+.p-title {
+  margin: 0;
+  font-size: clamp(2rem, 5.2vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.p-title .tl { color: var(--teal); }
+
+/* their wordmark, set as a plain text lockup like their own site */
+.p-mark {
+  display: flex;
+  flex-direction: column;
+  gap: 0.05em;
+  padding: 0.7rem 1.1rem;
+  border: 2px solid var(--ink);
+  font-size: clamp(0.95rem, 1.9vw, 1.3rem);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--ink);
+  transition: background 0.25s, color 0.25s;
+}
+.p-mark:hover { background: var(--ink); color: var(--paper); }
+
+/* ---- body -------------------------------------------------- */
+.p-lead {
+  margin: 1.8rem 0 0;
+  max-width: 62ch;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  font-weight: 300;
+  line-height: 1.62;
+  color: var(--ink-soft);
+}
+
+.p-quote {
+  margin: 2.2rem 0 0;
+  padding: 0 0 0 1.4rem;
+  border-left: 3px solid var(--teal);
+  max-width: 48ch;
+}
+.p-quote p {
+  margin: 0;
+  font-size: clamp(1.15rem, 2.4vw, 1.6rem);
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.p-quote cite {
+  display: block;
+  margin-top: 0.7rem;
+  font-style: normal;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+/* ---- services ---------------------------------------------- */
+.p-services-label {
+  margin: 2.8rem 0 1rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+.p-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+}
+.p-card {
+  padding: 1.5rem 1.4rem;
+  background: var(--paper);
+  transition: background 0.25s;
+}
+.p-card:hover { background: #fff; }
+.p-card h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+.p-card p {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+/* ---- foot -------------------------------------------------- */
+.p-foot {
+  margin-top: 2.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+}
+.p-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.7rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background 0.25s, transform 0.25s;
+}
+.p-cta:hover { background: var(--teal); transform: translateY(-2px); }
+.p-cta:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+.p-note {
+  font-size: 0.82rem;
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  color: var(--ink-mute);
+}
+
+@media (max-width: 620px) {
+  .p-head { flex-direction: column; }
+  .p-foot { align-items: flex-start; }
+}

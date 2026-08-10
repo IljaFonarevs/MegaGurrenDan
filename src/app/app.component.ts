@@ -6,14 +6,22 @@ import {
   NgZone,
   OnDestroy,
   ViewChild,
+  inject,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DecimalPipe } from '@angular/common';
 
-interface HeroMessage {
-  kicker?: string;
-  title: string;       // \n splits into stacked lines
-  sub: string;
+import { STATS } from './data/projects';
+import { Dict, Lang } from './i18n/dict';
+import { I18nService } from './i18n/i18n.service';
+import { ExamplesComponent } from './sections/examples/examples.component';
+import { PartnerComponent } from './sections/partner/partner.component';
+
+/**
+ * Timing only — the copy for each hero message lives in the dictionaries
+ * under `hero[i]`, in the same order.
+ */
+interface HeroWindow {
   from: number;        // scroll fraction [0..1] within the hero
   to: number;
   side: 'left' | 'right' | 'center';
@@ -45,10 +53,13 @@ interface Spark {
   size: number;
 }
 
+/** Values stored for the contact "what do you need broken?" select. */
+const NEED_VALUES = ['Product', 'Automation', 'AI', 'Infrastructure'] as const;
+
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [FormsModule, DecimalPipe],
+  imports: [FormsModule, DecimalPipe, ExamplesComponent, PartnerComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
 })
@@ -56,60 +67,44 @@ export class AppComponent implements AfterViewInit, OnDestroy {
   @ViewChild('heroSection') heroSection!: ElementRef<HTMLElement>;
   @ViewChild('heroVideo') heroVideo!: ElementRef<HTMLVideoElement>;
 
+  private readonly i18n = inject(I18nService);
+
+  /* ---- Language ---------------------------------------------- */
+  readonly langs = this.i18n.langs;
+  readonly stats = STATS;
+  readonly needValues = NEED_VALUES;
+
+  get t(): Dict {
+    return this.i18n.dict();
+  }
+
+  get lang(): Lang {
+    return this.i18n.lang();
+  }
+
+  setLang(lang: Lang): void {
+    this.i18n.setLang(lang);
+  }
+
+  langName(lang: Lang): string {
+    return this.i18n.nameOf(lang);
+  }
+
   /* ---- Scroll-driven hero ------------------------------------ */
   heroProgress = 0;
   scrolledIntoSite = false;
 
   // Alternating sides: left, right, left, right … ending on "WHO THE HELL".
-  readonly heroMessages: HeroMessage[] = [
-    {
-      kicker: 'GURRENDAN // IT × MARKETING',
-      title: 'BREAK\nTHE HEAVENS',
-      sub: 'We forge IT and Marketing that pierces every limit placed above you.',
-      from: 0.0,
-      to: 0.18,
-      side: 'left',
-    },
-    {
-      title: 'DRILL THROUGH\nEVERY LIMIT',
-      sub: 'We turn “impossible” into the next line on the roadmap.',
-      from: 0.16,
-      to: 0.34,
-      side: 'right',
-    },
-    {
-      title: 'CODE THAT\nPIERCES',
-      sub: 'Platforms, products, automation — engineered to overrun expectation.',
-      from: 0.32,
-      to: 0.5,
-      side: 'left',
-      accent: 'bone',
-    },
-    {
-      title: 'MARKETING THAT\nIGNITES',
-      sub: 'Brands that do not ask for attention. They seize it.',
-      from: 0.48,
-      to: 0.66,
-      side: 'right',
-      accent: 'bone',
-    },
-    {
-      title: 'YOUR REALITY\nIS NEGOTIABLE',
-      sub: 'Name the limit. We will tell you it is already broken.',
-      from: 0.64,
-      to: 0.82,
-      side: 'left',
-    },
-    {
-      title: 'WHO THE HELL\nDO YOU THINK WE ARE',
-      sub: 'A studio that refuses every ceiling — and forges the drill to break it.',
-      from: 0.8,
-      to: 1.0,
-      side: 'center',
-    },
+  readonly heroWindows: HeroWindow[] = [
+    { from: 0.0, to: 0.18, side: 'left' },
+    { from: 0.16, to: 0.34, side: 'right' },
+    { from: 0.32, to: 0.5, side: 'left', accent: 'bone' },
+    { from: 0.48, to: 0.66, side: 'right', accent: 'bone' },
+    { from: 0.64, to: 0.82, side: 'left' },
+    { from: 0.8, to: 1.0, side: 'center' },
   ];
 
-  msgStates: MsgState[] = this.heroMessages.map(() => ({
+  msgStates: MsgState[] = this.heroWindows.map(() => ({
     opacity: 0,
     y: 60,
     scale: 0.9,
@@ -156,7 +151,7 @@ export class AppComponent implements AfterViewInit, OnDestroy {
     });
 
   /* ---- Contact ----------------------------------------------- */
-  contact = { name: '', email: '', sphere: 'IT', message: '' };
+  contact = { name: '', email: '', need: NEED_VALUES[0] as string, message: '' };
   contactSent = false;
 
   private rafScroll = 0;
@@ -253,9 +248,9 @@ export class AppComponent implements AfterViewInit, OnDestroy {
     if (p >= 0.95) this.sparksOnly = true;
 
     // Per-message reveal windows.
-    const last = this.heroMessages.length - 1;
-    for (let i = 0; i < this.heroMessages.length; i++) {
-      const m = this.heroMessages[i];
+    const last = this.heroWindows.length - 1;
+    for (let i = 0; i < this.heroWindows.length; i++) {
+      const m = this.heroWindows[i];
       const span = m.to - m.from;
       const fade = span * 0.32;
       // The first message is already on at the top; the last one holds to the end.
@@ -364,7 +359,14 @@ export class AppComponent implements AfterViewInit, OnDestroy {
 
   resetContact(): void {
     this.contactSent = false;
-    this.contact = { name: '', email: '', sphere: 'IT', message: '' };
+    this.contact = { name: '', email: '', need: NEED_VALUES[0], message: '' };
+  }
+
+  /** Confirmation line, with the sender's name folded into `{name}`. */
+  get sentMessage(): string {
+    return this.i18n.format(this.t.final.sentBody, {
+      name: this.contact.name || this.t.final.sentFallbackName,
+    });
   }
 
   scrollToTop(): void {

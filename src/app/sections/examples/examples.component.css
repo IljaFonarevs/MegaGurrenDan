@@ -1,0 +1,1077 @@
+/* ============================================================
+   EXAMPLES
+
+   Shares .wrap / .eyebrow / .section-title / .lead / .reveal with
+   the rest of the page — those are global (src/styles.css).
+
+   Card structure is written once against a set of custom properties;
+   each `.t-<id>` block below redefines those properties so a card can
+   change surface, accent, corner radius and type register without any
+   duplicated layout rules. The section header and closing line stay
+   crimson so the page still reads as one page.
+   ============================================================ */
+.examples {
+  position: relative;
+  padding: clamp(5rem, 10vh, 9rem) 0;
+  background:
+    radial-gradient(circle at 15% 0%, rgba(140, 0, 16, 0.25), transparent 45%),
+    var(--black-2);
+}
+
+/* ============================================================
+   Card shell — themed entirely through custom properties
+   ============================================================ */
+.featured {
+  margin-top: 3.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.2rem, 2.4vw, 2rem);
+}
+
+.feat {
+  /* crimson house defaults; every .t-* block overrides these */
+  --accent: var(--red);
+  --accent-2: var(--ember);
+  --surf: linear-gradient(160deg, rgba(20, 9, 11, 0.9), rgba(7, 2, 3, 0.95));
+  --surf-2: rgba(0, 0, 0, 0.25);
+  --line: rgba(255, 255, 255, 0.08);
+  --radius: 4px;
+  --ink: var(--muted);
+  --ink-strong: var(--bone);
+  --name-font: var(--font-display);
+  --name-weight: var(--display-weight);
+  --name-style: normal;
+  --name-tt: uppercase;
+  --name-ls: 0.01em;
+  --name-size: clamp(1.6rem, 3.2vw, 2.5rem);
+  --hook-font: var(--font-impact);
+  --hook-weight: var(--impact-weight);
+  --index-ink: color-mix(in srgb, var(--accent) 32%, transparent);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(1.4rem, 3vw, 3rem);
+  align-items: center;
+  padding: clamp(1.4rem, 3vw, 2.4rem);
+  background: var(--surf);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color 0.35s, transform 0.35s, box-shadow 0.35s;
+}
+.feat::before {
+  content: "";
+  position: absolute;
+  inset: -40% 65% 65% -40%;
+  background: radial-gradient(circle, var(--accent), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.4s, inset 0.5s;
+  pointer-events: none;
+}
+.feat:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 24px 60px -30px var(--accent);
+}
+.feat:hover::before { opacity: 0.28; inset: -25% 30% 35% -25%; }
+/* alternate which side the mockup sits on */
+.feat.flip .feat-visual { order: 2; }
+
+.feat-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 230px;
+  padding: 1.4rem 1.2rem;
+  background:
+    radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
+    var(--surf-2);
+  border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+  border-radius: calc(var(--radius) * 0.75);
+}
+.feat-plate {
+  position: absolute;
+  top: 0.4rem;
+  left: 0.6rem;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: 2.4rem;
+  line-height: 1;
+  color: var(--index-ink);
+  z-index: 3;
+}
+
+.feat-copy { position: relative; z-index: 2; min-width: 0; }
+.feat-name {
+  font-family: var(--name-font);
+  font-weight: var(--name-weight);
+  font-style: var(--name-style);
+  font-size: var(--name-size);
+  line-height: 1.04;
+  letter-spacing: var(--name-ls);
+  text-transform: var(--name-tt);
+  color: var(--ink-strong);
+  margin: 0 0 0.4rem;
+}
+.feat-hook {
+  font-family: var(--hook-font);
+  font-weight: var(--hook-weight);
+  font-size: clamp(1.02rem, 1.8vw, 1.3rem);
+  line-height: 1.25;
+  color: var(--accent);
+  margin: 0 0 0.9rem;
+}
+.feat-body {
+  color: var(--ink);
+  font-weight: 300;
+  line-height: 1.55;
+  margin: 0 0 1.1rem;
+  font-size: 0.97rem;
+}
+
+/* ---- highlight strip --------------------------------------- */
+.highlights {
+  list-style: none;
+  margin: 0 0 1.1rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.1rem;
+}
+.highlights li {
+  position: relative;
+  padding-left: 0.7rem;
+  border-left: 2px solid var(--accent);
+  font-size: 0.86rem;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  color: var(--ink-strong);
+  opacity: 0.92;
+}
+
+/* ---- stack chips ------------------------------------------- */
+.chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+}
+.chips li {
+  font-family: var(--font-impact);
+  font-weight: var(--impact-weight);
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-strong);
+  padding: 0.22rem 0.6rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: calc(var(--radius) * 0.5);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  white-space: nowrap;
+}
+
+/* ============================================================
+   THEMES — one per project
+   ============================================================ */
+
+/* 01 Alunera — the product's own soft pastel, illustrated register */
+.t-alunera {
+  --accent: #a78bfa;
+  --accent-2: #5eead4;
+  --surf: linear-gradient(160deg, #1e1832, #110e1c);
+  --surf-2: #f7f4ff;
+  --line: rgba(167, 139, 250, 0.28);
+  --radius: 18px;
+  --ink: #b6acd0;
+  --ink-strong: #f4f0ff;
+  --name-font: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --name-weight: 800;
+  --name-tt: none;
+  --name-ls: -0.02em;
+}
+
+/* 02 Fractal — built in-house, so it gets the house colours, loud */
+.t-fractal {
+  --accent: #e60023;
+  --accent-2: #ff5a2c;
+  --surf: linear-gradient(160deg, #1e0a0e, #080304);
+  --surf-2: rgba(0, 0, 0, 0.4);
+  --line: rgba(230, 0, 35, 0.4);
+  --radius: 0;
+  --name-style: italic;
+  --name-ls: 0.02em;
+}
+/* hard diagonals, only on this card */
+.t-fractal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -52deg,
+    rgba(230, 0, 35, 0.07) 0 2px,
+    transparent 2px 22px
+  );
+  pointer-events: none;
+}
+
+/* 03 WhatsApp bot — messenger-native, so the card is the messenger */
+.t-whatsapp {
+  --accent: #25d366;
+  --accent-2: #53bdeb;
+  --surf: linear-gradient(160deg, #11201d, #091311);
+  --surf-2: #0b1f1c;
+  --line: rgba(37, 211, 102, 0.26);
+  --radius: 12px;
+  --ink: #8696a0;
+  --ink-strong: #e9edef;
+  --name-font: var(--font-body);
+  --name-weight: 600;
+  --name-tt: none;
+  --name-ls: 0;
+  --name-size: clamp(1.5rem, 2.9vw, 2.2rem);
+}
+
+/* 04 TAMAP — civic printed poster: paper stock, serif, one flag red */
+.t-tamap {
+  --accent: #9e2b25;
+  --accent-2: #1a1714;
+  --surf: linear-gradient(160deg, #f6f3ee, #e9e4da);
+  --surf-2: #fdfcfa;
+  --line: #cdc4b6;
+  --radius: 3px;
+  --ink: #574e44;
+  --ink-strong: #1a1714;
+  --name-font: Georgia, 'Times New Roman', serif;
+  --name-weight: 400;
+  --name-tt: uppercase;
+  --name-ls: 0.12em;
+  --name-size: clamp(1.5rem, 2.8vw, 2.1rem);
+  --hook-font: Georgia, 'Times New Roman', serif;
+  --hook-weight: 400;
+  --index-ink: rgba(26, 23, 20, 0.16);
+}
+
+/* 05 Receipt bot — the register of the thing it produces: a spreadsheet */
+.t-receipts {
+  --accent: #34a853;
+  --accent-2: #f4e9e6;
+  --surf: linear-gradient(160deg, #131a1f, #090d10);
+  --surf-2: #0d1317;
+  --line: rgba(255, 255, 255, 0.13);
+  --radius: 3px;
+  --ink: #93a1ad;
+  --ink-strong: #eef3f7;
+  --name-font: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --name-weight: 600;
+  --name-tt: uppercase;
+  --name-ls: 0.03em;
+  --name-size: clamp(1.25rem, 2.4vw, 1.8rem);
+}
+
+/* 06 Content pipeline — Telegram mini-app navy, one gradient action */
+.t-content {
+  --accent: #2ea6ff;
+  --accent-2: #2de0c2;
+  --surf: linear-gradient(160deg, #13253c, #091626);
+  --surf-2: #0c1c2e;
+  --line: rgba(46, 166, 255, 0.26);
+  --radius: 14px;
+  --ink: #8aa2bd;
+  --ink-strong: #eaf3ff;
+  --name-font: var(--font-body);
+  --name-weight: 500;
+  --name-tt: none;
+  --name-ls: 0;
+  --name-size: clamp(1.45rem, 2.8vw, 2.1rem);
+}
+
+/* 07 IG/FB chatbot — light DM thread, Instagram's warm gradient */
+.t-chatbot {
+  --accent: #dc2743;
+  --accent-2: #f09433;
+  --surf: linear-gradient(160deg, #faf7fa, #efe9f0);
+  --surf-2: #ffffff;
+  --line: #ddd3df;
+  --radius: 16px;
+  --ink: #6b6270;
+  --ink-strong: #1a101c;
+  --name-font: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --name-weight: 700;
+  --name-tt: none;
+  --name-ls: -0.015em;
+  --name-size: clamp(1.4rem, 2.7vw, 2rem);
+  --index-ink: rgba(26, 16, 28, 0.14);
+}
+
+/* 08 Product media — studio console: ink black, one violet accent */
+.t-media {
+  --accent: #8b5cf6;
+  --accent-2: #22d3ee;
+  --surf: linear-gradient(160deg, #120f1c, #06050a);
+  --surf-2: #0a0810;
+  --line: rgba(139, 92, 246, 0.26);
+  --radius: 6px;
+  --ink: #8b849c;
+  --ink-strong: #efeaff;
+  --name-font: var(--font-body);
+  --name-weight: 300;
+  --name-tt: uppercase;
+  --name-ls: 0.2em;
+  --name-size: clamp(1.15rem, 2.2vw, 1.7rem);
+}
+
+/* 09 Utility billing — deliberately plain; the credibility is the grid */
+.t-billing {
+  --accent: #188038;
+  --accent-2: #b7c4cd;
+  --surf: linear-gradient(160deg, #111614, #070a09);
+  --surf-2: #0b100e;
+  --line: rgba(255, 255, 255, 0.11);
+  --radius: 2px;
+  --ink: #93a3a0;
+  --ink-strong: #e8f0ec;
+  --name-font: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --name-weight: 600;
+  --name-tt: none;
+  --name-ls: -0.01em;
+  --name-size: clamp(1.35rem, 2.6vw, 1.9rem);
+}
+
+/* 10 Network — console vernacular; this audience reads config */
+.t-network {
+  --accent: #3ddc84;
+  --accent-2: #ffb454;
+  --surf: linear-gradient(160deg, #070b0d, #030506);
+  --surf-2: #040708;
+  --line: rgba(61, 220, 132, 0.28);
+  --radius: 2px;
+  --ink: #6f8a7d;
+  --ink-strong: #d6ffe8;
+  --name-font: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --name-weight: 700;
+  --name-tt: uppercase;
+  --name-ls: 0.05em;
+  --name-size: clamp(1.25rem, 2.4vw, 1.8rem);
+}
+
+/* 11 Knowledge base — the vault: warm ink, editorial serif */
+.t-knowledge {
+  --accent: #b083f0;
+  --accent-2: #e8c27a;
+  --surf: linear-gradient(160deg, #191327, #0c0914);
+  --surf-2: #100c1b;
+  --line: rgba(176, 131, 240, 0.26);
+  --radius: 8px;
+  --ink: #9b91b0;
+  --ink-strong: #f0e9ff;
+  --name-font: Georgia, 'Times New Roman', serif;
+  --name-weight: 400;
+  --name-tt: none;
+  --name-ls: 0.01em;
+  --name-size: clamp(1.45rem, 2.8vw, 2.1rem);
+}
+
+/* ============================================================
+   MOCKUPS — wordless geometry, one per project.
+   Shared primitives first, then the per-project layouts.
+   ============================================================ */
+.mk {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--mk-max, 330px);
+  padding: 0.85rem;
+  border-radius: calc(var(--radius) * 0.7 + 2px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.9);
+}
+.mk i, .mk b { display: block; border-radius: 2px; }
+.mk-bars { display: flex; flex-direction: column; gap: 0.28rem; flex: 1; }
+.mk-bars i { height: 6px; background: color-mix(in srgb, var(--ink-strong) 24%, transparent); }
+
+/* ---- 01 path (Alunera) — pastel, rounded, illustrated ------ */
+.mk-path {
+  background: linear-gradient(165deg, #ffffff, #f1ecff);
+  border: 1px solid #e3daff;
+  border-radius: 16px;
+}
+.mk-path .mk-head { display: flex; align-items: center; gap: 0.6rem; }
+.mk-path .mk-bars i { background: #ddd4f2; }
+.mk-ring {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  flex: none;
+  background: conic-gradient(var(--accent) 0 62%, #e6def8 62% 100%);
+  mask: radial-gradient(circle, transparent 54%, #000 56%);
+  -webkit-mask: radial-gradient(circle, transparent 54%, #000 56%);
+}
+.mk-streak {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border-radius: 9px;
+  background: var(--accent-2);
+  opacity: 0.55;
+}
+.mk-trail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.7rem 0.2rem;
+  position: relative;
+}
+.mk-trail::before {
+  content: "";
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  top: 50%;
+  height: 3px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(90deg, #ddd4f2 0 7px, transparent 7px 13px);
+}
+.mk-node {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid #e0d7f6;
+}
+.mk-node:nth-child(even) { transform: translateY(-10px); }
+.mk-node:nth-child(odd) { transform: translateY(10px); }
+.mk-node.done { background: var(--accent); border-color: var(--accent); }
+.mk-node.now {
+  background: #fff;
+  border-color: var(--accent-2);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent-2) 28%, transparent);
+}
+.mk-pips { display: flex; gap: 0.45rem; }
+.mk-pip {
+  flex: 1;
+  height: 22px;
+  border-radius: 8px;
+  background: #efe9ff;
+  border: 1px solid #e0d7f6;
+}
+.mk-pip:nth-child(2) { background: color-mix(in srgb, var(--accent-2) 30%, #fff); }
+
+/* ---- 02 board (Fractal) — house crimson, hard edges -------- */
+.mk-board {
+  background: linear-gradient(165deg, #170a0c, #0a0405);
+  border: 1px solid rgba(230, 0, 35, 0.3);
+  border-radius: 0;
+}
+.mk-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.45rem; }
+.mk-col { display: flex; flex-direction: column; gap: 0.3rem; }
+.mk-col-head { height: 5px; border-radius: 0; background: var(--accent); opacity: 0.8; }
+.mk-task {
+  height: 17px;
+  border-radius: 0;
+  background: rgba(244, 233, 230, 0.1);
+  border-left: 2px solid var(--accent);
+}
+.mk-report {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border-radius: 3px 3px 3px 0;
+  background: rgba(41, 182, 255, 0.09);
+  border: 1px solid rgba(41, 182, 255, 0.3);
+}
+.mk-report-dot {
+  width: 16px; height: 16px; border-radius: 50%; flex: none;
+  background: #29b6ff; opacity: 0.85;
+}
+.mk-chart { display: flex; align-items: flex-end; gap: 0.22rem; height: 34px; flex: 1; }
+.mk-chart i {
+  flex: 1;
+  border-radius: 0;
+  background: linear-gradient(var(--accent-2), var(--accent));
+}
+
+/* ---- 03 chat (WhatsApp bot) -------------------------------- */
+.mk-chat {
+  background: #0b1f1c;
+  border: 1px solid rgba(37, 211, 102, 0.2);
+  border-radius: 14px;
+  background-image:
+    radial-gradient(circle at 20% 25%, rgba(37, 211, 102, 0.06) 0 2px, transparent 3px),
+    radial-gradient(circle at 70% 60%, rgba(37, 211, 102, 0.06) 0 2px, transparent 3px);
+  background-size: 90px 90px;
+}
+.mk-top { display: flex; align-items: center; gap: 0.55rem; }
+.mk-av {
+  width: 28px; height: 28px; border-radius: 50%; flex: none;
+  background: linear-gradient(150deg, var(--accent), #0b7a5a);
+}
+.mk-thread { display: flex; flex-direction: column; gap: 0.35rem; }
+.mk-bub { height: 20px; border-radius: 9px; }
+.mk-bub.in { width: 62%; background: #202c33; border-top-left-radius: 2px; }
+.mk-bub.out { width: 46%; align-self: flex-end; background: #005c4b; border-top-right-radius: 2px; }
+.mk-sys {
+  align-self: center; width: 70%; height: 13px;
+  border-radius: 7px; background: rgba(32, 44, 51, 0.85);
+}
+.mk-card {
+  width: 84%;
+  padding: 0.5rem;
+  border-radius: 9px 9px 9px 2px;
+  background: #1c2b33;
+  border: 1px solid #2a3942;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.mk-card-line { display: block; height: 8px; border-radius: 2px; background: rgba(233, 237, 239, 0.35); }
+.mk-card-line.lg { width: 60%; }
+.mk-card-row { display: flex; justify-content: space-between; gap: 0.5rem; }
+.mk-card-row i { width: 45%; height: 5px; background: rgba(233, 237, 239, 0.2); }
+.mk-card-row b { width: 26%; height: 5px; background: var(--accent); }
+.mk-card-btn {
+  display: block; height: 17px; border-radius: 7px;
+  background: rgba(37, 211, 102, 0.14);
+  border: 1px solid rgba(37, 211, 102, 0.35);
+}
+
+/* ---- 04 browser (TAMAP) — paper, print rules --------------- */
+.mk-browser {
+  padding: 0;
+  overflow: hidden;
+  gap: 0;
+  background: #fdfcfa;
+  border: 1px solid #cdc4b6;
+  border-radius: 5px;
+}
+.mk-chrome {
+  display: flex; align-items: center; gap: 0.3rem;
+  padding: 0.5rem 0.6rem;
+  background: #e9e4da;
+  border-bottom: 1px solid #d6cfc4;
+}
+.mk-dot { width: 7px; height: 7px; border-radius: 50%; background: #c3b9a9; flex: none; }
+.mk-url {
+  flex: 1; height: 12px; margin-left: 0.3rem;
+  border-radius: 3px; background: #f6f3ee; border: 1px solid #ded6c9;
+}
+/* the LV/RU switch is the whole point of this one, so it keeps real letters */
+.mk-lang {
+  display: flex; flex: none;
+  font-family: Georgia, serif;
+  font-weight: 700;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  border: 1px solid #1a1714;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.mk-lang b { padding: 1px 5px; background: #1a1714; color: #f4f1ec; border-radius: 0; }
+.mk-lang i { padding: 1px 5px; color: #6b6157; font-style: normal; border-radius: 0; }
+.mk-page { padding: 1rem 0.9rem; display: flex; flex-direction: column; gap: 0.42rem; }
+.mk-h { display: block; height: 14px; border-radius: 1px; background: #2b2620; }
+.mk-h.short { width: 55%; background: var(--accent); }
+.mk-p { display: block; height: 6px; border-radius: 1px; background: #cfc7ba; }
+.mk-buy {
+  display: block; margin-top: 0.35rem; width: 42%; height: 21px;
+  border-radius: 2px; background: var(--accent);
+}
+
+/* ---- 05 ledger (receipt bot) — one transformation ---------- */
+.mk-ledger {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.55rem;
+  background: #0d1317;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 3px;
+}
+.mk-slip {
+  flex: 0 0 34%;
+  display: flex; flex-direction: column; gap: 0.3rem;
+  padding: 0.55rem 0.45rem;
+  background: #f3f4f2;
+  border-radius: 1px;
+  /* torn bottom edge */
+  clip-path: polygon(0 0, 100% 0, 100% 94%, 88% 100%, 75% 94%, 62% 100%, 50% 94%,
+                     37% 100%, 25% 94%, 12% 100%, 0 94%);
+}
+.mk-slip i { height: 4px; background: #b9bfbb; }
+.mk-slip b { height: 7px; width: 55%; margin-top: 0.2rem; background: #2b3230; }
+.mk-arrow {
+  flex: none;
+  color: var(--accent);
+  font-size: 1.3rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.mk-sheet { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.mk-sheet-head, .mk-sheet-row { display: grid; grid-template-columns: 1.4fr 1fr 1fr 0.8fr; gap: 2px; }
+.mk-sheet-head i { height: 11px; border-radius: 0; background: var(--accent); opacity: 0.75; }
+.mk-sheet-row i { height: 14px; border-radius: 0; background: rgba(255, 255, 255, 0.08); }
+.mk-sheet-row.fresh i {
+  background: color-mix(in srgb, var(--accent) 26%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+/* ---- 06 pipeline (content automation) — Telegram mini-app -- */
+.mk-pipe {
+  background: #0c1c2e;
+  border: 1px solid rgba(46, 166, 255, 0.25);
+  border-radius: 14px;
+  align-items: stretch;
+}
+.mk-clip {
+  height: 54px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #17324f, #0f2138);
+  border: 1px solid rgba(46, 166, 255, 0.22);
+  display: grid;
+  place-items: center;
+}
+.mk-play {
+  width: 0; height: 0;
+  border-left: 14px solid var(--accent);
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+}
+.mk-steps { display: flex; align-items: center; gap: 0.35rem; }
+.mk-step {
+  flex: 1; height: 6px; border-radius: 3px;
+  background: rgba(255, 255, 255, 0.12);
+}
+.mk-step.on { background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+.mk-fanout { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; }
+.mk-chan {
+  height: 30px; border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(46, 166, 255, 0.2);
+}
+.mk-chan:nth-child(2) { border-color: color-mix(in srgb, var(--accent-2) 45%, transparent); }
+.mk-cta {
+  display: block; height: 26px; border-radius: 9px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
+/* ---- 07 dm (IG/FB chatbot) — light thread, grounded answer -- */
+.mk-dm {
+  background: #ffffff;
+  border: 1px solid #e6dee8;
+  border-radius: 16px;
+}
+.mk-dm-top { display: flex; align-items: center; gap: 0.5rem; }
+.mk-dm-top i { flex: 1; height: 7px; background: #e3dce6; }
+.mk-dm-av {
+  width: 26px; height: 26px; border-radius: 50%; flex: none;
+  background: linear-gradient(45deg, #f09433, #dc2743 55%, #bc1888);
+}
+.mk-dm-bub { display: block; height: 19px; border-radius: 11px; }
+.mk-dm-bub.in { width: 58%; background: #f0ecf1; border-bottom-left-radius: 3px; }
+.mk-dm-bub.out {
+  width: 44%; align-self: flex-end; border-bottom-right-radius: 3px;
+  background: linear-gradient(45deg, #f09433, #dc2743 70%);
+}
+.mk-dm-answer {
+  padding: 0.5rem;
+  border-radius: 12px 12px 12px 3px;
+  background: #f7f4f8;
+  border: 1px solid #e6dee8;
+  display: flex; flex-direction: column; gap: 0.4rem;
+}
+.mk-prod { display: flex; gap: 0.5rem; align-items: center; }
+.mk-prod-img {
+  width: 38px; height: 38px; flex: none; border-radius: 8px;
+  background: linear-gradient(140deg, #ffd9b3, #f3b7c8);
+}
+.mk-prod-txt { flex: 1; display: flex; flex-direction: column; gap: 0.3rem; }
+.mk-prod-txt i { height: 7px; width: 80%; background: #ddd3e0; }
+.mk-prod-txt b { height: 7px; width: 40%; background: var(--accent); }
+.mk-cite {
+  display: block; height: 9px; width: 62%;
+  border-radius: 4px;
+  border: 1px dashed #c9bccd;
+}
+
+/* ---- 08 studio (product media) — a render queue ------------ */
+.mk-studio {
+  background: #0a0810;
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  border-radius: 6px;
+}
+.mk-studio-bar { display: flex; align-items: center; gap: 0.5rem; }
+.mk-studio-bar i { flex: 1; height: 7px; background: rgba(239, 234, 255, 0.16); }
+.mk-gen {
+  width: 62px; height: 20px; flex: none; border-radius: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+.mk-queue { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.35rem; }
+.mk-tile {
+  aspect-ratio: 1;
+  border-radius: 4px;
+  background: rgba(239, 234, 255, 0.05);
+  border: 1px solid rgba(139, 92, 246, 0.18);
+}
+.mk-tile.done { background: linear-gradient(140deg, rgba(139, 92, 246, 0.45), rgba(34, 211, 238, 0.22)); }
+.mk-tile.busy {
+  border-color: var(--accent-2);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-2) 25%, transparent);
+}
+
+/* ---- 09 xls (utility billing) — plain, and that is the point */
+.mk-xls {
+  background: #0b100e;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 2px;
+  gap: 0.45rem;
+}
+.mk-formula {
+  display: flex; align-items: center; gap: 0.4rem;
+  padding: 0.3rem 0.35rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1px;
+}
+.mk-fx {
+  width: 16px; height: 12px; flex: none;
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+  background:
+    linear-gradient(rgba(232, 240, 236, 0.5) 0 0) center / 8px 2px no-repeat;
+}
+.mk-formula i { flex: 1; height: 6px; background: var(--accent); opacity: 0.75; }
+.mk-grid { display: flex; flex-direction: column; gap: 1px; }
+.mk-xrow { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr; gap: 1px; }
+.mk-xrow i { height: 13px; border-radius: 0; background: rgba(255, 255, 255, 0.07); }
+.mk-xrow.head i { background: color-mix(in srgb, var(--accent) 55%, transparent); height: 11px; }
+.mk-xrow:not(.head) i:first-child { background: rgba(255, 255, 255, 0.12); }
+.mk-tabs { display: flex; gap: 3px; }
+.mk-tab {
+  flex: 1; height: 14px;
+  border-radius: 2px 2px 0 0;
+  background: rgba(255, 255, 255, 0.06);
+}
+.mk-tab.on { background: var(--accent); opacity: 0.9; }
+
+/* ---- 10 console (network) — monospace, phosphor ------------ */
+.mk-console {
+  background: #040708;
+  border: 1px solid rgba(61, 220, 132, 0.28);
+  border-radius: 2px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.mk-term { display: flex; flex-direction: column; gap: 0.3rem; }
+.mk-line { display: flex; align-items: center; gap: 0.4rem; }
+.mk-line b { width: 8px; height: 6px; flex: none; background: var(--accent-2); }
+.mk-line i { height: 6px; background: rgba(61, 220, 132, 0.35); }
+.mk-caret {
+  width: 8px; height: 12px;
+  background: var(--accent);
+  animation: blink 1.1s steps(2) infinite;
+}
+@keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.15; } }
+.mk-topo {
+  display: flex; align-items: center; gap: 0.6rem;
+  padding-top: 0.5rem;
+  border-top: 1px dashed rgba(61, 220, 132, 0.25);
+}
+.mk-router {
+  width: 30px; height: 30px; flex: none;
+  border: 2px solid var(--accent);
+  border-radius: 3px;
+  background: rgba(61, 220, 132, 0.12);
+}
+.mk-vlans { flex: 1; display: flex; flex-direction: column; gap: 0.25rem; }
+.mk-vlan {
+  height: 11px;
+  border: 1px solid rgba(61, 220, 132, 0.4);
+  border-radius: 2px;
+  background: rgba(61, 220, 132, 0.07);
+}
+.mk-vlan:nth-child(2) { border-color: rgba(255, 180, 84, 0.5); background: rgba(255, 180, 84, 0.07); }
+
+/* ---- 11 vault (knowledge base) — graph, then a cited answer - */
+.mk-vault {
+  background: #100c1b;
+  border: 1px solid rgba(176, 131, 240, 0.26);
+  border-radius: 8px;
+}
+.mk-graph {
+  position: relative;
+  height: 96px;
+  display: grid;
+  place-items: center;
+}
+.mk-hub {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+.mk-orbit {
+  position: absolute;
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--accent-2);
+  opacity: 0.75;
+  /* six satellites on a ring, with a hairline back to the hub */
+  transform: rotate(calc(var(--n) * 60deg)) translateX(42px);
+}
+.mk-orbit::before {
+  content: "";
+  position: absolute;
+  right: 9px;
+  top: 4px;
+  width: 34px;
+  height: 1px;
+  background: rgba(176, 131, 240, 0.35);
+}
+.mk-answer {
+  display: flex; flex-direction: column; gap: 0.32rem;
+  padding: 0.55rem;
+  border-radius: 6px;
+  background: rgba(176, 131, 240, 0.08);
+  border-left: 2px solid var(--accent);
+}
+.mk-answer i { height: 6px; background: rgba(240, 233, 255, 0.22); }
+.mk-refs { display: flex; gap: 0.35rem; margin-top: 0.15rem; }
+.mk-refs b {
+  width: 34px; height: 10px; border-radius: 5px;
+  background: color-mix(in srgb, var(--accent-2) 40%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-2) 60%, transparent);
+}
+
+/* ============================================================
+   SECOND STAGE — the divider band
+
+   A hatched strip borrowed from the drill-gate crust marks the change
+   of register: everything below it is supporting work, not a headline
+   case. The heading is set in the display face but well under the
+   section h2, so the hierarchy reads at a glance.
+   ============================================================ */
+.rack-band {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+  align-items: end;
+  gap: 0.6rem clamp(1.2rem, 4vw, 3rem);
+}
+.rack-hatch {
+  grid-column: 1 / -1;
+  height: 12px;
+  border-top: 2px solid rgba(230, 0, 35, 0.45);
+  background: repeating-linear-gradient(
+    -52deg,
+    rgba(230, 0, 35, 0.32) 0 2px,
+    transparent 2px 9px
+  );
+}
+.rack-head { margin-top: 0.6rem; }
+.rack-eyebrow {
+  margin: 0 0 0.3rem;
+  font-family: var(--font-impact);
+  font-weight: var(--impact-weight);
+  letter-spacing: var(--eyebrow-tracking);
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  color: var(--red-bright);
+}
+.rack-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  /* deliberately about half the section title */
+  font-size: clamp(1.5rem, 3.2vw, 2.6rem);
+  line-height: 0.95;
+  letter-spacing: var(--display-tracking);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.rack-note {
+  margin: 0 0 0.35rem;
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 46ch;
+}
+
+/* ============================================================
+   SECOND STAGE — the rack
+
+   Same theme tokens and the same mockup as a headline card, at much
+   lower weight: two columns instead of one, hook and highlights only
+   (no long description), and a drill-bit wedge in the project accent
+   down the left edge so the set reads as a rack of tools.
+   ============================================================ */
+.rack {
+  margin-top: 1.4rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+/* odd count — let the last plate run the full width rather than
+   leaving a hole in the grid */
+.rack > .plate:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+.rack .plate {
+  --name-size: clamp(1.05rem, 1.9vw, 1.3rem);
+  --mk-max: 168px;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem 1.1rem 1rem 1.5rem;
+  background: var(--surf);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+.rack .plate:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: 0 18px 44px -28px var(--accent);
+}
+
+/* the bit: an accent rail down the edge with a tip poking inward */
+.plate-wedge {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 15px;
+  background: linear-gradient(
+    180deg,
+    var(--accent),
+    color-mix(in srgb, var(--accent) 35%, transparent)
+  );
+  clip-path: polygon(0 0, 45% 0, 45% 44%, 100% 50%, 45% 56%, 45% 100%, 0 100%);
+  transition: filter 0.3s;
+}
+.rack .plate:hover .plate-wedge { filter: brightness(1.35); }
+
+.plate-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(150px, 18vw, 190px);
+  padding: 0.9rem 0.7rem;
+  background:
+    radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%),
+    var(--surf-2);
+  border: 1px solid color-mix(in srgb, var(--accent) 16%, transparent);
+  border-radius: calc(var(--radius) * 0.6);
+}
+.plate-no {
+  position: absolute;
+  top: 0.15rem;
+  left: 0.35rem;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--index-ink);
+  z-index: 3;
+}
+
+.plate-copy { min-width: 0; }
+.rack .plate .feat-hook {
+  font-size: 0.98rem;
+  margin-bottom: 0.7rem;
+}
+.rack .plate .highlights {
+  margin-bottom: 0.7rem;
+  gap: 0.3rem 0.8rem;
+}
+.rack .plate .highlights li { font-size: 0.8rem; }
+.rack .plate .chips li { font-size: 0.74rem; padding: 0.16rem 0.45rem; }
+
+/* the mockups were drawn at card size; some need trimming to fit a plate */
+.plate-visual .mk { padding: 0.6rem; gap: 0.45rem; }
+.plate-visual .mk-queue { gap: 0.22rem; }
+.plate-visual .mk-graph { height: 74px; }
+.plate-visual .mk-orbit { transform: rotate(calc(var(--n) * 60deg)) translateX(32px); }
+.plate-visual .mk-orbit::before { width: 24px; }
+.plate-visual .mk-ledger { gap: 0.4rem; }
+.plate-visual .mk-arrow { font-size: 1rem; }
+
+/* ============================================================
+   Engineering proof strip
+   ============================================================ */
+.proof {
+  margin-top: 2.6rem;
+  padding: 1.2rem 0;
+  border-top: 1px solid rgba(230, 0, 35, 0.3);
+  border-bottom: 1px solid rgba(230, 0, 35, 0.3);
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.4rem);
+  flex-wrap: wrap;
+}
+.proof-eyebrow {
+  font-family: var(--font-impact);
+  font-weight: var(--impact-weight);
+  letter-spacing: var(--eyebrow-tracking);
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  color: var(--red-bright);
+}
+.proof-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(0.8rem, 2.4vw, 2rem);
+}
+.proof-list li {
+  position: relative;
+  padding-left: 1.1rem;
+  font-family: var(--font-impact);
+  font-weight: var(--impact-weight);
+  font-size: 1.1rem;
+  color: var(--bone);
+}
+.proof-list li::before { content: "▸"; position: absolute; left: 0; color: var(--red); }
+
+/* ============================================================
+   Closing line
+   ============================================================ */
+.works-cta {
+  margin-top: 3rem;
+  text-align: center;
+  font-family: var(--font-impact);
+  font-weight: var(--impact-weight);
+  font-size: clamp(1.2rem, 2.6vw, 1.9rem);
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.works-cta strong { color: var(--red-bright); text-shadow: 0 0 18px rgba(230, 0, 35, 0.6); }
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 1024px) {
+  .rack { grid-template-columns: 1fr; }
+  .rack > .plate:last-child:nth-child(odd) { grid-column: auto; }
+}
+@media (max-width: 880px) {
+  .feat { grid-template-columns: 1fr; }
+  /* keep the mockup above the copy on every card once stacked */
+  .feat.flip .feat-visual { order: 0; }
+  .rack-band { grid-template-columns: 1fr; align-items: start; }
+  .rack-note { margin-top: 0.2rem; }
+}
+@media (max-width: 560px) {
+  /* the plate's side-by-side layout stops working before the card's does */
+  .rack .plate { grid-template-columns: 1fr; padding-left: 1.4rem; }
+  .plate-visual { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mk-caret { animation: none; }
+}

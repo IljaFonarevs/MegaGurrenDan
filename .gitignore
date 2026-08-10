@@ -48,3 +48,9 @@ Thumbs.db
 # Kept locally but not committed to avoid duplicating large media in the repo.
 /video/
 /photo/
+
+# Internal working documents. This repo is public: these contain client notes,
+# NDA/sign-off reminders and positioning commentary that must not be published.
+# The site copy derived from them lives in src/app/i18n/.
+/examples/
+/IMPLEMENTATION_PLAN.md

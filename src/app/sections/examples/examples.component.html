@@ -1,0 +1,300 @@
+<!-- ============================================================ -->
+<!--  EXAMPLES — real shipped work, in two groups                 -->
+<!--                                                              -->
+<!--  Four headline cases render as full cards. The remaining      -->
+<!--  seven sit under a hatched "second stage" band as compact     -->
+<!--  plates: same theme, same mockup, much lower visual weight.   -->
+<!--                                                              -->
+<!--  Every card carries its own theme class (.t-<id>), borrowing  -->
+<!--  each product's native register — WhatsApp green, civic paper -->
+<!--  and serif, spreadsheet grey, terminal phosphor. Mockups stay -->
+<!--  wordless geometry so nothing inside them needs translating.  -->
+<!-- ============================================================ -->
+<section id="examples" class="examples">
+  <div class="wrap">
+    <p class="eyebrow reveal">{{ t.examples.eyebrow }}</p>
+    <h2 class="section-title reveal">
+      {{ t.examples.titleA }}<br /><span class="hl">{{ t.examples.titleB }}</span>
+    </h2>
+    <p class="lead reveal">{{ t.examples.lead }}</p>
+
+    <!-- ---------- headline cases ---------------------------- -->
+    <div class="featured">
+      @for (p of featured; track p.id; let i = $index) {
+        <article class="feat reveal t-{{ p.id }}" [class.flip]="i % 2 === 1">
+          <div class="feat-visual">
+            <span class="feat-plate">{{ num(i) }}</span>
+            <ng-container
+              [ngTemplateOutlet]="mockup"
+              [ngTemplateOutletContext]="{ $implicit: p }"
+            />
+          </div>
+
+          <div class="feat-copy">
+            <h3 class="feat-name">{{ copy(p).title }}</h3>
+            <p class="feat-hook">{{ copy(p).hook }}</p>
+            <p class="feat-body">{{ copy(p).body }}</p>
+
+            <ul class="highlights">
+              @for (h of copy(p).highlights; track h) { <li>{{ h }}</li> }
+            </ul>
+
+            <ul class="chips">
+              @for (tag of p.tags; track tag) { <li>{{ tag }}</li> }
+            </ul>
+          </div>
+        </article>
+      }
+    </div>
+
+    <!-- ---------- second stage ------------------------------ -->
+    <div class="rack-band reveal">
+      <span class="rack-hatch" aria-hidden="true"></span>
+      <div class="rack-head">
+        <p class="rack-eyebrow">{{ t.examples.secondEyebrow }}</p>
+        <h3 class="rack-title">{{ t.examples.secondTitle }}</h3>
+      </div>
+      <p class="rack-note">{{ t.examples.secondNote }}</p>
+    </div>
+
+    <div class="rack">
+      @for (p of secondStage; track p.id; let i = $index) {
+        <article class="plate reveal t-{{ p.id }}">
+          <span class="plate-wedge" aria-hidden="true"></span>
+          <div class="plate-visual">
+            <span class="plate-no">{{ num(i + featured.length) }}</span>
+            <ng-container
+              [ngTemplateOutlet]="mockup"
+              [ngTemplateOutletContext]="{ $implicit: p }"
+            />
+          </div>
+
+          <div class="plate-copy">
+            <h4 class="feat-name">{{ copy(p).title }}</h4>
+            <p class="feat-hook">{{ copy(p).hook }}</p>
+
+            <ul class="highlights">
+              @for (h of copy(p).highlights; track h) { <li>{{ h }}</li> }
+            </ul>
+
+            <ul class="chips">
+              @for (tag of p.tags; track tag) { <li>{{ tag }}</li> }
+            </ul>
+          </div>
+        </article>
+      }
+    </div>
+
+    <!-- ---------- engineering proof ------------------------- -->
+    <div class="proof reveal">
+      <span class="proof-eyebrow">{{ t.examples.proofEyebrow }}</span>
+      <ul class="proof-list">
+        @for (item of t.examples.proof; track item) { <li>{{ item }}</li> }
+      </ul>
+    </div>
+
+    <p class="works-cta reveal">
+      {{ t.examples.cta }} <strong>{{ t.examples.ctaStrong }}</strong>
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!--  Mockups — one per project, shared by both card shapes.       -->
+<!--  Size is driven by --mk-max, which the plate layout shrinks.  -->
+<!-- ============================================================ -->
+<ng-template #mockup let-p>
+  @switch (p.id) {
+    <!-- 01 Alunera — gamified lesson path + progress ring -->
+    @case ('alunera') {
+      <div class="mk mk-path">
+        <div class="mk-head">
+          <span class="mk-ring"></span>
+          <span class="mk-bars"><i style="width: 68%"></i><i style="width: 42%"></i></span>
+          <span class="mk-streak"></span>
+        </div>
+        <div class="mk-trail">
+          @for (n of [0, 1, 2, 3, 4, 5]; track n) {
+            <span class="mk-node" [class.done]="n < 3" [class.now]="n === 3"></span>
+          }
+        </div>
+        <div class="mk-pips">
+          @for (n of [0, 1, 2]; track n) { <span class="mk-pip"></span> }
+        </div>
+      </div>
+    }
+
+    <!-- 02 Fractal — task board + the weekly Telegram report -->
+    @case ('fractal') {
+      <div class="mk mk-board">
+        <div class="mk-cols">
+          @for (col of boardCols; track $index) {
+            <div class="mk-col">
+              <span class="mk-col-head"></span>
+              @for (c of col; track $index) { <span class="mk-task"></span> }
+            </div>
+          }
+        </div>
+        <div class="mk-report">
+          <span class="mk-report-dot"></span>
+          <span class="mk-chart">
+            @for (h of [40, 72, 55, 88, 64]; track $index) { <i [style.height.%]="h"></i> }
+          </span>
+        </div>
+      </div>
+    }
+
+    <!-- 03 WhatsApp bot — chat thread with a subscription card -->
+    @case ('whatsapp') {
+      <div class="mk mk-chat">
+        <div class="mk-top">
+          <span class="mk-av"></span>
+          <span class="mk-bars"><i style="width: 60%"></i><i style="width: 34%"></i></span>
+        </div>
+        <div class="mk-thread">
+          <span class="mk-bub in"></span>
+          <div class="mk-card">
+            <span class="mk-card-line lg"></span>
+            <span class="mk-card-row"><i></i><b></b></span>
+            <span class="mk-card-row"><i></i><b></b></span>
+            <span class="mk-card-btn"></span>
+          </div>
+          <span class="mk-bub out"></span>
+          <span class="mk-sys"></span>
+        </div>
+      </div>
+    }
+
+    <!-- 04 TAMAP — browser chrome with the LV/RU switch as the hero control -->
+    @case ('tamap') {
+      <div class="mk mk-browser">
+        <div class="mk-chrome">
+          <span class="mk-dot"></span><span class="mk-dot"></span><span class="mk-dot"></span>
+          <span class="mk-url"></span>
+          <span class="mk-lang"><b>LV</b><i>RU</i></span>
+        </div>
+        <div class="mk-page">
+          <span class="mk-h"></span>
+          <span class="mk-h short"></span>
+          <span class="mk-p"></span>
+          <span class="mk-p"></span>
+          <span class="mk-buy"></span>
+        </div>
+      </div>
+    }
+
+    <!-- 05 Receipt bot — the whole pitch is one transformation -->
+    @case ('receipts') {
+      <div class="mk mk-ledger">
+        <div class="mk-slip">
+          @for (n of [92, 70, 84, 58, 76]; track $index) { <i [style.width.%]="n"></i> }
+          <b></b>
+        </div>
+        <span class="mk-arrow">→</span>
+        <div class="mk-sheet">
+          <span class="mk-sheet-head">
+            @for (n of [0, 1, 2, 3]; track n) { <i></i> }
+          </span>
+          @for (r of [0, 1, 2]; track r) {
+            <span class="mk-sheet-row" [class.fresh]="r === 0">
+              @for (n of [0, 1, 2, 3]; track n) { <i></i> }
+            </span>
+          }
+        </div>
+      </div>
+    }
+
+    <!-- 06 Content pipeline — clip in, channels out -->
+    @case ('content') {
+      <div class="mk mk-pipe">
+        <div class="mk-clip"><span class="mk-play"></span></div>
+        <div class="mk-steps">
+          @for (n of [0, 1, 2]; track n) { <span class="mk-step" [class.on]="n < 2"></span> }
+        </div>
+        <div class="mk-fanout">
+          @for (n of [0, 1, 2]; track n) { <span class="mk-chan"></span> }
+        </div>
+        <span class="mk-cta"></span>
+      </div>
+    }
+
+    <!-- 07 IG/FB chatbot — a grounded answer, with its source -->
+    @case ('chatbot') {
+      <div class="mk mk-dm">
+        <div class="mk-dm-top"><span class="mk-dm-av"></span><i></i></div>
+        <span class="mk-dm-bub in"></span>
+        <div class="mk-dm-answer">
+          <div class="mk-prod">
+            <span class="mk-prod-img"></span>
+            <span class="mk-prod-txt"><i></i><b></b></span>
+          </div>
+          <span class="mk-cite"></span>
+        </div>
+        <span class="mk-dm-bub out"></span>
+      </div>
+    }
+
+    <!-- 08 Product media — a render queue, because the point is volume -->
+    @case ('media') {
+      <div class="mk mk-studio">
+        <div class="mk-studio-bar"><i></i><span class="mk-gen"></span></div>
+        <div class="mk-queue">
+          @for (n of queueTiles; track n) {
+            <span class="mk-tile" [class.done]="n < 5" [class.busy]="n === 5"></span>
+          }
+        </div>
+      </div>
+    }
+
+    <!-- 09 Utility billing — credibility is the formula bar and the month tabs -->
+    @case ('billing') {
+      <div class="mk mk-xls">
+        <div class="mk-formula"><span class="mk-fx"></span><i></i></div>
+        <div class="mk-grid">
+          @for (r of [0, 1, 2, 3]; track r) {
+            <span class="mk-xrow" [class.head]="r === 0">
+              @for (c of [0, 1, 2, 3, 4]; track c) { <i></i> }
+            </span>
+          }
+        </div>
+        <div class="mk-tabs">
+          @for (n of [0, 1, 2, 3]; track n) { <span class="mk-tab" [class.on]="n === 2"></span> }
+        </div>
+      </div>
+    }
+
+    <!-- 10 Network — console vernacular; this audience reads config -->
+    @case ('network') {
+      <div class="mk mk-console">
+        <div class="mk-term">
+          @for (w of consoleLines; track $index) {
+            <span class="mk-line"><b></b><i [style.width.%]="w"></i></span>
+          }
+          <span class="mk-caret"></span>
+        </div>
+        <div class="mk-topo">
+          <span class="mk-router"></span>
+          <div class="mk-vlans">
+            @for (n of [0, 1, 2]; track n) { <span class="mk-vlan"></span> }
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- 11 Knowledge base — vault graph, and an answer that cites it -->
+    @case ('knowledge') {
+      <div class="mk mk-vault">
+        <div class="mk-graph">
+          <span class="mk-hub"></span>
+          @for (n of [0, 1, 2, 3, 4, 5]; track n) {
+            <span class="mk-orbit" [style.--n]="n"></span>
+          }
+        </div>
+        <div class="mk-answer">
+          @for (n of [88, 96, 62]; track $index) { <i [style.width.%]="n"></i> }
+          <span class="mk-refs"><b></b><b></b></span>
+        </div>
+      </div>
+    }
+  }
+</ng-template>

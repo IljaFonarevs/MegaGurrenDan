@@ -1,0 +1,53 @@
+<!-- ============================================================ -->
+<!--  MARKETING PARTNER — MAX UNLIMITED                           -->
+<!--  This band deliberately abandons the crimson-on-black theme.  -->
+<!--  Their identity is high-contrast monochrome with a teal        -->
+<!--  accent and quiet geometric type, so the section reads as a    -->
+<!--  different studio speaking rather than as more GurrenDan.      -->
+<!-- ============================================================ -->
+<section id="partner" class="partner">
+  <div class="wrap">
+    <div class="p-head reveal">
+      <div>
+        <p class="p-eyebrow">{{ t.partner.eyebrow }}</p>
+        <h2 class="p-title">
+          {{ t.partner.titleA }}<br /><span class="tl">{{ t.partner.titleB }}</span>
+        </h2>
+      </div>
+      <a
+        class="p-mark"
+        [href]="url"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="MAX UNLIMITED"
+      >
+        <span>MAX</span>
+        <span>UNLIMITED</span>
+      </a>
+    </div>
+
+    <p class="p-lead reveal">{{ t.partner.lead }}</p>
+
+    <blockquote class="p-quote reveal">
+      <p>“{{ t.partner.quote }}”</p>
+      <cite>{{ t.partner.quoteAttr }}</cite>
+    </blockquote>
+
+    <p class="p-services-label reveal">{{ t.partner.servicesLabel }}</p>
+    <div class="p-grid">
+      @for (s of t.partner.services; track s.name) {
+        <article class="p-card reveal">
+          <h3>{{ s.name }}</h3>
+          <p>{{ s.desc }}</p>
+        </article>
+      }
+    </div>
+
+    <div class="p-foot reveal">
+      <a class="p-cta" [href]="url" target="_blank" rel="noopener noreferrer">
+        {{ t.partner.cta }} <span aria-hidden="true">↗</span>
+      </a>
+      <span class="p-note">{{ t.partner.note }}</span>
+    </div>
+  </div>
+</section>

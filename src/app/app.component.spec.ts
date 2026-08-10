@@ -17,8 +17,38 @@ describe('AppComponent', () => {
   it('should expose the hero messages', () => {
     const fixture = TestBed.createComponent(AppComponent);
     const app = fixture.componentInstance;
-    expect(app.heroMessages.length).toBeGreaterThan(0);
-    expect(app.msgStates.length).toEqual(app.heroMessages.length);
+    expect(app.heroWindows.length).toBeGreaterThan(0);
+    expect(app.msgStates.length).toEqual(app.heroWindows.length);
+  });
+
+  it('should have hero copy for every scroll window in every language', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    const app = fixture.componentInstance;
+    for (const lang of app.langs) {
+      app.setLang(lang);
+      expect(app.t.hero.length)
+        .withContext(`hero copy count for "${lang}"`)
+        .toEqual(app.heroWindows.length);
+    }
+  });
+
+  it('should have a label for every statistic and need option', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    const app = fixture.componentInstance;
+    for (const lang of app.langs) {
+      app.setLang(lang);
+      expect(app.t.statLabels.length).toEqual(app.stats.length);
+      expect(app.t.final.needOptions.length).toEqual(app.needValues.length);
+    }
+  });
+
+  it('should switch the document language', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    const app = fixture.componentInstance;
+    app.setLang('lv');
+    expect(document.documentElement.lang).toEqual('lv');
+    app.setLang('en');
+    expect(document.documentElement.lang).toEqual('en');
   });
 
   it('should break through the gate once drill power is maxed', () => {

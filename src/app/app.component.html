@@ -4,16 +4,33 @@
 
 <!-- ===================== TOP NAV ============================== -->
 <header class="nav" [class.solid]="scrolledIntoSite">
-  <a class="brand" (click)="scrollToTop()" tabindex="0" aria-label="GURRENDAN home">
+  <a class="brand" (click)="scrollToTop()" tabindex="0" [attr.aria-label]="t.nav.home">
     <img src="photo/Gurrendan.png" alt="GURRENDAN" class="brand-mark" />
     <span class="brand-name">GURRENDAN</span>
   </a>
   <nav class="nav-links">
-    <a href="#spheres">Spheres</a>
-    <a href="#works">Works</a>
-    <a href="#gate">The Drill</a>
+    <a href="#spheres">{{ t.nav.spheres }}</a>
+    <a href="#examples">{{ t.nav.examples }}</a>
+    <a href="#partner">{{ t.nav.partner }}</a>
+    <a href="#gate">{{ t.nav.gate }}</a>
   </nav>
-  <a href="#spheres" class="nav-cta">Pierce the limit ↘</a>
+
+  <div class="lang" role="group" [attr.aria-label]="t.nav.langLabel">
+    @for (l of langs; track l) {
+      <button
+        type="button"
+        class="lang-btn"
+        [class.on]="l === lang"
+        [attr.aria-pressed]="l === lang"
+        [attr.title]="langName(l)"
+        (click)="setLang(l)"
+      >
+        {{ l }}
+      </button>
+    }
+  </div>
+
+  <a href="#spheres" class="nav-cta">{{ t.nav.cta }}</a>
 </header>
 
 <!-- ===================== HERO (scroll-scrubbed drill) ========= -->
@@ -66,23 +83,23 @@
     </div>
 
     <div class="hero-stage">
-      @for (m of heroMessages; track m.title; let i = $index) {
+      @for (w of heroWindows; track $index; let i = $index) {
         <div
           class="hero-msg"
-          [class.side-right]="m.side === 'right'"
-          [class.side-center]="m.side === 'center'"
-          [class.accent-bone]="m.accent === 'bone'"
+          [class.side-right]="w.side === 'right'"
+          [class.side-center]="w.side === 'center'"
+          [class.accent-bone]="w.accent === 'bone'"
           [style.opacity]="msgStates[i].opacity"
           [style.transform]="'translateY(' + msgStates[i].y + 'px) scale(' + msgStates[i].scale + ')'"
           [style.filter]="'blur(' + msgStates[i].blur + 'px)'"
         >
-          @if (m.kicker) { <span class="hero-kicker">{{ m.kicker }}</span> }
+          @if (t.hero[i].kicker) { <span class="hero-kicker">{{ t.hero[i].kicker }}</span> }
           <h1 class="hero-title">
-            @for (line of m.title.split('\n'); track line) {
+            @for (line of t.hero[i].title.split('\n'); track $index) {
               <span class="line" [attr.data-text]="line">{{ line }}</span>
             }
           </h1>
-          <p class="hero-sub">{{ m.sub }}</p>
+          <p class="hero-sub">{{ t.hero[i].sub }}</p>
         </div>
       }
     </div>
@@ -92,7 +109,7 @@
       <div class="hero-rail-fill" [style.height.%]="heroProgress * 100"></div>
     </div>
     <div class="scroll-hint" [style.opacity]="1 - heroProgress * 6">
-      <span>SCROLL TO DRILL</span>
+      <span>{{ t.scrollHint }}</span>
       <span class="chev">⌄</span>
     </div>
   </div>
@@ -112,98 +129,52 @@
   <div class="bg-grade"></div>
 
   <div class="wrap">
-    <p class="eyebrow reveal">// WHO THE HELL DO YOU THINK WE ARE</p>
+    <p class="eyebrow reveal">{{ t.spheres.eyebrow }}</p>
     <h2 class="section-title reveal">
-      TWO DRILLS.<br /><span class="hl">ONE WILL.</span>
+      {{ t.spheres.titleA }}<br /><span class="hl">{{ t.spheres.titleB }}</span>
     </h2>
-    <p class="lead reveal">
-      GURRENDAN turns ambition into momentum. Two spheres, forged together —
-      engineering that refuses to break, and marketing that refuses to be ignored.
-    </p>
+    <p class="lead reveal">{{ t.spheres.lead }}</p>
 
     <div class="sphere-grid">
       <article class="sphere-card reveal">
         <div class="sphere-tag">SPHERE 01</div>
-        <h3>IT &amp; ENGINEERING</h3>
-        <p class="sphere-desc">
-          We build the machines. Software that holds under pressure and scales past
-          the limit everyone else accepted.
-        </p>
+        <h3>{{ t.spheres.one.title }}</h3>
+        <p class="sphere-desc">{{ t.spheres.one.desc }}</p>
         <ul class="cap-list">
-          <li>Web &amp; Mobile Product Development</li>
-          <li>Custom Platforms &amp; SaaS</li>
-          <li>Cloud, DevOps &amp; Automation</li>
-          <li>AI &amp; Data Engineering</li>
+          @for (cap of t.spheres.one.caps; track cap) { <li>{{ cap }}</li> }
         </ul>
       </article>
 
       <article class="sphere-card reveal alt">
         <div class="sphere-tag">SPHERE 02</div>
-        <h3>MARKETING &amp; GROWTH</h3>
-        <p class="sphere-desc">
-          We light the fire. Brands and campaigns engineered to seize attention and
-          convert it into unstoppable growth.
-        </p>
+        <h3>{{ t.spheres.two.title }}</h3>
+        <p class="sphere-desc">{{ t.spheres.two.desc }}</p>
         <ul class="cap-list">
-          <li>Brand &amp; Identity Systems</li>
-          <li>Performance &amp; Paid Media</li>
-          <li>Motion, Content &amp; Storytelling</li>
-          <li>Strategy &amp; Growth Consulting</li>
+          @for (cap of t.spheres.two.caps; track cap) { <li>{{ cap }}</li> }
         </ul>
       </article>
     </div>
 
-    <!-- STATS -->
+    <!-- STATS — every number is derived from the projects in the
+         Examples section; see data/projects.ts for the workings. -->
     <div class="stats reveal">
-      <div class="stat">
-        <span class="stat-num">230<span class="plus">+</span></span>
-        <span class="stat-label">Projects Shipped</span>
-      </div>
-      <div class="stat">
-        <span class="stat-num">120<span class="plus">+</span></span>
-        <span class="stat-label">Clients Empowered</span>
-      </div>
-      <div class="stat">
-        <span class="stat-num">8<span class="plus">+</span></span>
-        <span class="stat-label">Years Breaking Limits</span>
-      </div>
-      <div class="stat">
-        <span class="stat-num">100<span class="plus">%</span></span>
-        <span class="stat-label">Pure Will</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== LATEST WORKS ========================= -->
-<section id="works" class="works">
-  <div class="wrap">
-    <p class="eyebrow reveal">// PROOF OVER PROMISES</p>
-    <h2 class="section-title reveal">LATEST <span class="hl">CONQUESTS</span></h2>
-
-    <div class="works-grid">
-      @for (w of [
-        { tag: 'PLATFORM / IT', name: 'Helix Core', note: 'A logistics platform rebuilt to handle 9× load without flinching.' },
-        { tag: 'BRAND / MKT', name: 'Vermillion', note: 'A challenger brand launch that out-shouted incumbents 4× its size.' },
-        { tag: 'AI / IT', name: 'Oracle Engine', note: 'Decision automation that cut a client’s manual ops by 70%.' },
-        { tag: 'GROWTH / MKT', name: 'Ignition', note: 'Performance funnel that tripled qualified pipeline in one quarter.' }
-      ]; track w.name) {
-        <article class="work-card reveal">
-          <div class="work-glow"></div>
-          <span class="work-tag">{{ w.tag }}</span>
-          <h3 class="work-name">{{ w.name }}</h3>
-          <p class="work-note">{{ w.note }}</p>
-          <span class="work-arrow">↗</span>
-        </article>
+      @for (s of stats; track $index; let i = $index) {
+        <div class="stat">
+          <span class="stat-num">
+            {{ s.value }}@if (s.suffix) { <span class="plus">{{ s.suffix }}</span> }
+          </span>
+          <span class="stat-label">{{ t.statLabels[i] }}</span>
+        </div>
       }
     </div>
-
-    <p class="works-cta reveal">
-      The wall at the bottom is the only thing between you and us.
-      <strong>Break it.</strong>
-    </p>
   </div>
 </section>
+
+<!-- ===================== EXAMPLES ============================= -->
+<app-examples />
+
+<!-- ===================== MARKETING PARTNER =================== -->
+<app-partner />
 
 <!-- ===================== DRILL GATE ========================== -->
 <section
@@ -228,7 +199,7 @@
       playsinline
       preload="auto"
     ></video>
-    @if (!drilled) { <div class="peek-label">KEEP GOING ↓</div> }
+    @if (!drilled) { <div class="peek-label">{{ t.gate.peek }}</div> }
   </div>
 
   <!-- RUBBLE left behind once the wall is gone -->
@@ -256,14 +227,11 @@
     <div class="crust-cracks"></div>
 
     <div class="wrap gate-copy">
-      <p class="eyebrow">// THE FINAL WALL</p>
+      <p class="eyebrow">{{ t.gate.eyebrow }}</p>
       <h2 class="section-title">
-        DON’T STOP.<br /><span class="hl">DRILL THROUGH.</span>
+        {{ t.gate.titleA }}<br /><span class="hl">{{ t.gate.titleB }}</span>
       </h2>
-      <p class="lead">
-        The rest of GURRENDAN is on the other side of this wall. No button opens it.
-        Only force of will. Hold the drill — keep holding — and break reality open.
-      </p>
+      <p class="lead">{{ t.gate.lead }}</p>
 
       <!-- THE DRILL -->
       <div
@@ -271,7 +239,7 @@
         [class.is-charging]="charging || preparing"
         role="button"
         tabindex="0"
-        aria-label="Hold to drill through the wall"
+        [attr.aria-label]="t.gate.aria"
         (mousedown)="startCharge($event)"
         (touchstart)="startCharge($event)"
         (mouseup)="stopCharge()"
@@ -294,14 +262,18 @@
             <span class="dspark" [style.--i]="k"></span>
           }
         </div>
-        <span class="drill-label">{{ preparing ? 'MAXIMUM SPIRAL!' : charging ? 'BREAK IT!' : 'HOLD TO DRILL' }}</span>
+        <span class="drill-label">
+          {{ preparing ? t.gate.max : charging ? t.gate.breaking : t.gate.hold }}
+        </span>
       </div>
 
       <div class="power" [class.crit]="drillPower >= 70" [class.max]="preparing">
         <div class="power-track">
           <div class="power-fill" [style.width.%]="drillPower"></div>
         </div>
-        <span class="power-pct">{{ preparing ? 'MAX' : (drillPower | number: '1.0-0') + '%' }}</span>
+        <span class="power-pct">
+          {{ preparing ? t.gate.powerMax : (drillPower | number: '1.0-0') + '%' }}
+        </span>
       </div>
     </div>
 
@@ -332,55 +304,50 @@
 
     <div class="wrap final-wrap">
       <img src="photo/Gurrendan.png" alt="GURRENDAN" class="final-logo" />
-      <p class="eyebrow center">// YOU BROKE THROUGH</p>
+      <p class="eyebrow center">{{ t.final.eyebrow }}</p>
       <h2 class="section-title center big">
-        NOW LET’S<br /><span class="hl">BREAK YOURS.</span>
+        {{ t.final.titleA }}<br /><span class="hl">{{ t.final.titleB }}</span>
       </h2>
-      <p class="lead center">
-        You believed there was a way through — and there was. That is exactly how we
-        build IT and run marketing. Tell us the ceiling you want gone.
-      </p>
+      <p class="lead center">{{ t.final.lead }}</p>
 
       <div class="contact-card">
         @if (!contactSent) {
           <form #f="ngForm" (ngSubmit)="submitContact(f)" class="contact-form" novalidate>
             <div class="field">
-              <label for="c-name">Name</label>
+              <label for="c-name">{{ t.final.nameLabel }}</label>
               <input id="c-name" name="name" type="text" required
-                     [(ngModel)]="contact.name" placeholder="Simon / Kamina / you" />
+                     [(ngModel)]="contact.name" [placeholder]="t.final.namePlaceholder" />
             </div>
             <div class="field">
-              <label for="c-email">Email</label>
+              <label for="c-email">{{ t.final.emailLabel }}</label>
               <input id="c-email" name="email" type="email" required email
-                     [(ngModel)]="contact.email" placeholder="you@empire.com" />
+                     [(ngModel)]="contact.email" [placeholder]="t.final.emailPlaceholder" />
             </div>
             <div class="field">
-              <label for="c-sphere">What do you need broken?</label>
-              <select id="c-sphere" name="sphere" [(ngModel)]="contact.sphere">
-                <option value="IT">IT &amp; Engineering</option>
-                <option value="Marketing">Marketing &amp; Growth</option>
-                <option value="Both">Both spheres</option>
+              <label for="c-need">{{ t.final.needLabel }}</label>
+              <!-- values stay English (they are data); only the labels translate -->
+              <select id="c-need" name="need" [(ngModel)]="contact.need">
+                @for (v of needValues; track v; let i = $index) {
+                  <option [value]="v">{{ t.final.needOptions[i] }}</option>
+                }
               </select>
             </div>
             <div class="field full">
-              <label for="c-msg">Your impossible ask</label>
+              <label for="c-msg">{{ t.final.messageLabel }}</label>
               <textarea id="c-msg" name="message" rows="4" required
                         [(ngModel)]="contact.message"
-                        placeholder="Tell us the limit. We’ll tell you it’s already broken."></textarea>
+                        [placeholder]="t.final.messagePlaceholder"></textarea>
             </div>
             <button type="submit" class="submit-btn" [disabled]="f.invalid">
-              IGNITE THE DRILL →
+              {{ t.final.submit }}
             </button>
           </form>
         } @else {
           <div class="sent">
             <div class="sent-mark">✺</div>
-            <h3>YOUR WILL IS RECEIVED.</h3>
-            <p>
-              Consider the wall already cracking, {{ contact.name || 'partner' }}.
-              We’ll be in touch to break the rest.
-            </p>
-            <button class="ghost-btn" (click)="resetContact()">Send another</button>
+            <h3>{{ t.final.sentTitle }}</h3>
+            <p>{{ sentMessage }}</p>
+            <button class="ghost-btn" (click)="resetContact()">{{ t.final.sendAnother }}</button>
           </div>
         }
       </div>
@@ -389,9 +356,9 @@
         <img src="photo/Gurrendan.png" alt="" class="foot-mark" />
         <div class="foot-mid">
           <strong>GURRENDAN</strong>
-          <span>IT × Marketing — Break the heavens.</span>
+          <span>{{ t.final.tagline }}</span>
         </div>
-        <button class="to-top" (click)="scrollToTop()">↑ Back to the surface</button>
+        <button class="to-top" (click)="scrollToTop()">{{ t.final.backToTop }}</button>
       </footer>
     </div>
   </section>

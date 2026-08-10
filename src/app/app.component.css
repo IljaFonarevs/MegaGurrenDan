@@ -7,49 +7,8 @@
   background: var(--black);
 }
 
-.wrap {
-  width: min(1180px, 92vw);
-  margin: 0 auto;
-  position: relative;
-  z-index: 2;
-}
-
-/* shared section typography ---------------------------------- */
-.eyebrow {
-  font-family: var(--font-impact);
-  letter-spacing: 0.35em;
-  font-size: clamp(0.8rem, 1.4vw, 1.05rem);
-  color: var(--red-bright);
-  text-transform: uppercase;
-  margin: 0 0 1rem;
-  text-shadow: 0 0 18px rgba(230, 0, 35, 0.5);
-}
-.eyebrow.center { text-align: center; }
-
-.section-title {
-  font-family: var(--font-display);
-  font-size: clamp(2.8rem, 8vw, 7rem);
-  line-height: 0.92;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
-  margin: 0 0 1.4rem;
-  color: var(--bone);
-}
-.section-title.center { text-align: center; }
-.section-title.big { font-size: clamp(3rem, 9vw, 8rem); }
-.section-title .hl {
-  color: var(--red);
-  text-shadow: 0 0 28px rgba(230, 0, 35, 0.65);
-}
-
-.lead {
-  font-size: clamp(1rem, 1.7vw, 1.3rem);
-  line-height: 1.55;
-  color: var(--muted);
-  max-width: 60ch;
-  font-weight: 300;
-}
-.lead.center { margin-inline: auto; text-align: center; }
+/* .wrap, .eyebrow, .section-title, .lead and .reveal are global —
+   see src/styles.css. They are shared with the section components. */
 
 /* ============================================================
    NAV
@@ -80,6 +39,7 @@
 .brand-mark { height: 38px; width: auto; filter: drop-shadow(0 0 10px rgba(230, 0, 35, 0.6)); }
 .brand-name {
   font-family: var(--font-display);
+  font-weight: var(--display-weight);
   letter-spacing: 0.12em;
   font-size: 1.5rem;
   color: var(--bone);
@@ -87,6 +47,7 @@
 .nav-links { display: flex; gap: 1.8rem; }
 .nav-links a {
   font-family: var(--font-impact);
+  font-weight: var(--impact-weight);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   font-size: 1.05rem;
@@ -96,6 +57,7 @@
 .nav-links a:hover { color: var(--red-bright); text-shadow: 0 0 14px rgba(255, 31, 61, 0.7); }
 .nav-cta {
   font-family: var(--font-impact);
+  font-weight: var(--impact-weight);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   font-size: 1rem;
@@ -110,8 +72,44 @@
   box-shadow: 0 0 28px rgba(230, 0, 35, 0.7);
   transform: translateY(-1px);
 }
-@media (max-width: 720px) {
+
+/* ---- language switcher ------------------------------------- */
+.lang {
+  display: flex;
+  flex: none;
+  border: 1px solid rgba(230, 0, 35, 0.5);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.lang-btn {
+  font-family: var(--font-impact);
+  font-weight: var(--impact-weight);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+  line-height: 1;
+  padding: 0.45rem 0.6rem;
+  background: transparent;
+  color: var(--muted);
+  border: 0;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.lang-btn:hover { color: var(--bone); background: rgba(230, 0, 35, 0.18); }
+.lang-btn.on {
+  background: var(--red);
+  color: #fff;
+  box-shadow: 0 0 18px rgba(230, 0, 35, 0.55);
+}
+.lang-btn:focus-visible { outline: 2px solid var(--bone); outline-offset: -2px; }
+
+@media (max-width: 860px) {
   .nav-links { display: none; }
+}
+/* below this the brand + switcher are all that fit */
+@media (max-width: 520px) {
+  .nav-cta { display: none; }
+  .brand-name { display: none; }
 }
 
 /* ============================================================
@@ -337,7 +335,8 @@
 .hero-kicker {
   display: inline-block;
   font-family: var(--font-impact);
-  letter-spacing: 0.3em;
+  font-weight: var(--impact-weight);
+  letter-spacing: var(--tag-tracking);
   text-transform: uppercase;
   font-size: clamp(0.75rem, 1.4vw, 1.05rem);
   color: var(--red-bright);
@@ -350,6 +349,7 @@
 }
 .hero-title {
   font-family: var(--font-display);
+  font-weight: var(--display-weight);
   font-size: clamp(2.6rem, 8.4vw, 8.5rem);
   line-height: 0.88;
   text-transform: uppercase;
@@ -386,6 +386,13 @@
 }
 .accent-bone .hero-title .line { color: var(--red); text-shadow: 0 0 44px rgba(230, 0, 35, 0.7); }
 .accent-bone .hero-title .line::before { color: var(--bone); opacity: 0.4; }
+
+/* .line is nowrap, so on the narrowest phones the longest headline
+   ("WHO THE HELL / DO YOU THINK WE ARE") runs past the viewport and gets
+   clipped by .hero-sticky. Below 360px, let it scale down further. */
+@media (max-width: 360px) {
+  .hero-title { font-size: clamp(1.9rem, 11vw, 2.6rem); }
+}
 
 .hero-sub {
   margin: 1.6rem 0 0;
@@ -437,7 +444,8 @@
   align-items: center;
   gap: 0.2rem;
   font-family: var(--font-impact);
-  letter-spacing: 0.3em;
+  font-weight: var(--impact-weight);
+  letter-spacing: var(--tag-tracking);
   font-size: 0.85rem;
   color: var(--muted);
 }
@@ -466,16 +474,6 @@
 .bg-grade.soft {
   background: linear-gradient(180deg, rgba(7, 2, 3, 0.86) 0%, rgba(7, 2, 3, 0.5) 45%, rgba(7, 2, 3, 0.92) 100%);
 }
-
-/* ============================================================
-   Reveal-on-scroll
-   ============================================================ */
-.reveal {
-  opacity: 0;
-  transform: translateY(46px);
-  transition: opacity 0.7s cubic-bezier(.2,.7,.2,1), transform 0.7s cubic-bezier(.2,.7,.2,1);
-}
-.reveal.in { opacity: 1; transform: none; }
 
 /* ============================================================
    SPHERES
@@ -516,13 +514,15 @@
 .sphere-card:hover::before { transform: translateX(120%); }
 .sphere-tag {
   font-family: var(--font-impact);
-  letter-spacing: 0.3em;
+  font-weight: var(--impact-weight);
+  letter-spacing: var(--tag-tracking);
   color: var(--red-bright);
   font-size: 0.85rem;
   margin-bottom: 0.8rem;
 }
 .sphere-card h3 {
   font-family: var(--font-display);
+  font-weight: var(--display-weight);
   font-size: clamp(1.8rem, 3.4vw, 2.8rem);
   text-transform: uppercase;
   color: var(--bone);
@@ -535,6 +535,7 @@
   padding: 0.55rem 0 0.55rem 1.6rem;
   border-top: 1px solid rgba(255, 255, 255, 0.07);
   font-family: var(--font-impact);
+  font-weight: var(--impact-weight);
   font-size: 1.15rem;
   letter-spacing: 0.02em;
   color: var(--bone);
@@ -560,6 +561,7 @@
 .stat-num {
   display: block;
   font-family: var(--font-display);
+  font-weight: var(--display-weight);
   font-size: clamp(2.4rem, 6vw, 4.4rem);
   color: var(--bone);
   line-height: 1;
@@ -568,6 +570,7 @@
 .stat-num .plus { color: var(--red); }
 .stat-label {
   font-family: var(--font-impact);
+  font-weight: var(--impact-weight);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   font-size: 0.9rem;
@@ -577,85 +580,6 @@
 @media (max-width: 760px) {
   .sphere-grid { grid-template-columns: 1fr; }
   .stats { grid-template-columns: repeat(2, 1fr); gap: 2rem 1rem; }
-}
-
-/* ============================================================
-   WORKS
-   ============================================================ */
-.works {
-  position: relative;
-  padding: clamp(5rem, 10vh, 9rem) 0;
-  background:
-    radial-gradient(circle at 15% 0%, rgba(140, 0, 16, 0.25), transparent 45%),
-    var(--black-2);
-}
-.works-grid {
-  margin-top: 2.6rem;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.2rem;
-}
-.work-card {
-  position: relative;
-  padding: 2rem;
-  min-height: 200px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  background: linear-gradient(160deg, rgba(20, 9, 11, 0.9), rgba(7, 2, 3, 0.95));
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 4px;
-  overflow: hidden;
-  transition: transform 0.35s, border-color 0.35s;
-}
-.work-glow {
-  position: absolute;
-  inset: -40% 60% 60% -40%;
-  background: radial-gradient(circle, rgba(230, 0, 35, 0.5), transparent 65%);
-  opacity: 0;
-  transition: opacity 0.4s, inset 0.5s;
-}
-.work-card:hover { transform: translateY(-5px); border-color: var(--red); }
-.work-card:hover .work-glow { opacity: 0.7; inset: -20% 20% 30% -20%; }
-.work-tag {
-  font-family: var(--font-impact);
-  letter-spacing: 0.22em;
-  font-size: 0.8rem;
-  color: var(--red-bright);
-  position: relative;
-  z-index: 2;
-}
-.work-name {
-  font-family: var(--font-display);
-  font-size: clamp(1.6rem, 3.2vw, 2.4rem);
-  text-transform: uppercase;
-  color: var(--bone);
-  margin: 0.3rem 0 0.5rem;
-  position: relative;
-  z-index: 2;
-}
-.work-note { color: var(--muted); line-height: 1.45; font-weight: 300; position: relative; z-index: 2; }
-.work-arrow {
-  position: absolute;
-  top: 1.4rem;
-  right: 1.6rem;
-  font-size: 1.6rem;
-  color: var(--red);
-  transition: transform 0.3s;
-  z-index: 2;
-}
-.work-card:hover .work-arrow { transform: translate(4px, -4px); }
-.works-cta {
-  margin-top: 3rem;
-  text-align: center;
-  font-family: var(--font-impact);
-  font-size: clamp(1.2rem, 2.6vw, 1.9rem);
-  letter-spacing: 0.04em;
-  color: var(--muted);
-}
-.works-cta strong { color: var(--red-bright); text-shadow: 0 0 18px rgba(230,0,35,.6); }
-@media (max-width: 760px) {
-  .works-grid { grid-template-columns: 1fr; }
 }
 
 /* ============================================================
@@ -681,7 +605,8 @@
   bottom: 8%;
   transform: translateX(-50%);
   font-family: var(--font-impact);
-  letter-spacing: 0.3em;
+  font-weight: var(--impact-weight);
+  letter-spacing: var(--tag-tracking);
   color: var(--bone);
   font-size: 1.1rem;
   text-shadow: 0 0 18px rgba(0,0,0,.8);
@@ -781,6 +706,7 @@
   position: relative;
   z-index: 2;
   font-family: var(--font-impact);
+  font-weight: var(--impact-weight);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   font-size: 1.1rem;
@@ -814,6 +740,7 @@
 @keyframes power-sheen { to { background-position: -220% 0; } }
 .power-pct {
   font-family: var(--font-display);
+  font-weight: var(--display-weight);
   font-size: 1.4rem;
   color: var(--bone);
   min-width: 3.4ch;
@@ -1115,6 +1042,7 @@
 .field.full { grid-column: 1 / -1; }
 .field label {
   font-family: var(--font-impact);
+  font-weight: var(--impact-weight);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   font-size: 0.9rem;
@@ -1148,6 +1076,7 @@
   margin-top: 0.4rem;
   padding: 1.05rem;
   font-family: var(--font-display);
+  font-weight: var(--display-weight);
   letter-spacing: 0.1em;
   font-size: 1.3rem;
   text-transform: uppercase;
@@ -1174,6 +1103,7 @@
 }
 .sent h3 {
   font-family: var(--font-display);
+  font-weight: var(--display-weight);
   font-size: clamp(1.6rem, 4vw, 2.6rem);
   text-transform: uppercase;
   color: var(--bone);
@@ -1185,6 +1115,7 @@
   border: 1px solid var(--red);
   color: var(--bone);
   font-family: var(--font-impact);
+  font-weight: var(--impact-weight);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   padding: 0.6rem 1.4rem;
@@ -1212,13 +1143,15 @@
 }
 .foot-mark { height: 44px; filter: drop-shadow(0 0 10px rgba(230, 0, 35, 0.6)); }
 .foot-mid { display: flex; flex-direction: column; margin-right: auto; }
-.foot-mid strong { font-family: var(--font-display); letter-spacing: 0.1em; font-size: 1.3rem; color: var(--bone); }
+.foot-mid strong { font-family: var(--font-display);
+  font-weight: var(--display-weight); letter-spacing: 0.1em; font-size: 1.3rem; color: var(--bone); }
 .foot-mid span { color: var(--muted); font-size: 0.9rem; }
 .to-top {
   background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.2);
   color: var(--muted);
   font-family: var(--font-impact);
+  font-weight: var(--impact-weight);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   padding: 0.55rem 1.1rem;

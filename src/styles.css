@@ -17,6 +17,32 @@
   --font-display: 'Anton', 'Arial Narrow', sans-serif;
   --font-impact:  'Teko', 'Oswald', sans-serif;
   --font-body:    'Oswald', system-ui, sans-serif;
+
+  /* Anton is a single-weight face, so the display weight is normally 400.
+     The Cyrillic substitute needs to be pushed much heavier to match it. */
+  --display-weight: 400;
+  --impact-weight: 400;
+  --display-tracking: 0.01em;
+  --eyebrow-tracking: 0.35em;
+  --tag-tracking: 0.3em;
+}
+
+/* ------------------------------------------------------------------
+   Russian: Anton (latin, latin-ext, vietnamese) and Teko (devanagari,
+   latin, latin-ext) ship no Cyrillic, so every headline would silently
+   fall back to Arial Narrow. Alumni Sans is the closest condensed
+   display face on Google Fonts that covers cyrillic + cyrillic-ext.
+   Latvian needs only latin-ext, which all three faces already have.
+   ------------------------------------------------------------------ */
+html[lang='ru'] {
+  --font-display: 'Alumni Sans', 'Oswald', 'Arial Narrow', sans-serif;
+  --font-impact:  'Oswald', system-ui, sans-serif;
+  --display-weight: 900;
+  --impact-weight: 500;
+  /* Cyrillic runs wider than Latin — pull the tracking back in so the
+     eyebrows and nav don't wrap. */
+  --eyebrow-tracking: 0.22em;
+  --tag-tracking: 0.2em;
 }
 
 * { box-sizing: border-box; }
@@ -50,6 +76,72 @@ a { color: inherit; text-decoration: none; }
   border-radius: 8px;
 }
 
+/* ============================================================
+   Shared section primitives.
+   These live globally rather than in app.component.css because the
+   section components (examples, partner) are separate standalone
+   components — Angular's emulated encapsulation would otherwise scope
+   them to the app component's markup only.
+   ============================================================ */
+.wrap {
+  width: min(1180px, 92vw);
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* The nav is fixed, so anchor jumps would otherwise land with the first
+   line of each section tucked underneath it. */
+section[id] { scroll-margin-top: 92px; }
+
+.eyebrow {
+  font-family: var(--font-impact);
+  font-weight: var(--impact-weight);
+  letter-spacing: var(--eyebrow-tracking);
+  font-size: clamp(0.8rem, 1.4vw, 1.05rem);
+  color: var(--red-bright);
+  text-transform: uppercase;
+  margin: 0 0 1rem;
+  text-shadow: 0 0 18px rgba(230, 0, 35, 0.5);
+}
+.eyebrow.center { text-align: center; }
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: clamp(2.8rem, 8vw, 7rem);
+  line-height: 0.92;
+  letter-spacing: var(--display-tracking);
+  text-transform: uppercase;
+  margin: 0 0 1.4rem;
+  color: var(--bone);
+}
+.section-title.center { text-align: center; }
+.section-title.big { font-size: clamp(3rem, 9vw, 8rem); }
+.section-title .hl {
+  color: var(--red);
+  text-shadow: 0 0 28px rgba(230, 0, 35, 0.65);
+}
+
+.lead {
+  font-size: clamp(1rem, 1.7vw, 1.3rem);
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 60ch;
+  font-weight: 300;
+}
+.lead.center { margin-inline: auto; text-align: center; }
+
+/* Reveal-on-scroll — the observer lives in AppComponent but tags
+   elements inside child sections too, so this must be global. */
+.reveal {
+  opacity: 0;
+  transform: translateY(46px);
+  transition: opacity 0.7s cubic-bezier(.2,.7,.2,1), transform 0.7s cubic-bezier(.2,.7,.2,1);
+}
+.reveal.in { opacity: 1; transform: none; }
+
 @media (prefers-reduced-motion: reduce) {
   * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  .reveal { opacity: 1; transform: none; }
 }
